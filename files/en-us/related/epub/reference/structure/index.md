@@ -17,6 +17,8 @@ book.epub/
 └── EPUB/
     ├── package.opf
     ├── nav.xhtml
+    ├── fonts/
+    │   └── font.otf
     ├── images/
     │   └── cover.jpg
     ├── styles/
@@ -39,14 +41,14 @@ When a user opens an EPUB, the reading system loads its files in four steps:
 
 - [Open Container Format](/en-US/docs/Related/EPUB/Reference/Structure/OCF)
   - : The ZIP archive rules, filename restrictions, compression requirements, and URL boundaries.
-- [`mimetype` file](/en-US/docs/Related/EPUB/Reference/Structure/mimetype)
+- [`mimetype`](/en-US/docs/Related/EPUB/Reference/Structure/mimetype)
   - : The uncompressed first file in the root of every EPUB archive (`application/epub+zip`).
-- [`META-INF` directory](/en-US/docs/Related/EPUB/Reference/Structure/META-INF)
-  - : The root configuration folder that holds `container.xml` and optional files such as `encryption.xml` and `signatures.xml`.
-- [`container.xml` file](/en-US/docs/Related/EPUB/Reference/Structure/container.xml)
-  - : The required `META-INF/container.xml` file that points reading systems to the [package file](/en-US/docs/Related/EPUB/Reference/Package).
-- [`encryption.xml` file](/en-US/docs/Related/EPUB/Reference/Structure/encryption.xml)
-  - : The optional `META-INF/encryption.xml` file that declares encrypted resources and obfuscated fonts.
+- [`META-INF`](/en-US/docs/Related/EPUB/Reference/Structure/META-INF)
+  - : The root configuration folder that holds `container.xml` and optional files like `encryption.xml`.
+- [`container.xml`](/en-US/docs/Related/EPUB/Reference/Structure/container.xml)
+  - : The required file that points reading systems to the [package file](/en-US/docs/Related/EPUB/Reference/Package).
+- [`encryption.xml`](/en-US/docs/Related/EPUB/Reference/Structure/encryption.xml)
+  - : The optional file that declares encrypted resources and obfuscated fonts.
 - [Content directory](/en-US/docs/Related/EPUB/Reference/Structure/Content)
   - : The folder that contains the [package file](/en-US/docs/Related/EPUB/Reference/Package), [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), and [publication content](/en-US/docs/Related/EPUB/Reference/Content).
 

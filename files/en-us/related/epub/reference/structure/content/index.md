@@ -10,7 +10,7 @@ In an unzipped EPUB, the content directory (commonly named `EPUB`, `OEBPS`, or `
 
 ## Naming and folder layout
 
-Unlike [`mimetype`](/en-US/docs/Related/EPUB/Reference/Structure/mimetype) and [`META-INF`](/en-US/docs/Related/EPUB/Reference/Structure/META-INF), which have fixed names at the root of the archive, the content directory has no required name. Authoring tools usually name it `EPUB`, `OEBPS` (_Open eBook Publication Structure_), or `OPS` (_Open Publication Structure_). You can use any valid folder name as long as `full-path` on `<rootfile>` in [`META-INF/container.xml`](/en-US/docs/Related/EPUB/Reference/Structure/container.xml) matches the path to your package file.
+Unlike [`mimetype`](/en-US/docs/Related/EPUB/Reference/Structure/mimetype) and [`META-INF`](/en-US/docs/Related/EPUB/Reference/Structure/META-INF), which have fixed names at the root of the archive, the content directory has no required name. Authoring tools usually name it `EPUB`, `OEBPS` (_Open eBook Publication Structure_), or `OPS` (_Open Publication Structure_). You can use any valid folder name as long as `full-path` on `<rootfile>` in [`container.xml`](/en-US/docs/Related/EPUB/Reference/Structure/container.xml) matches the path to your package file.
 
 Technically, the [Open Container Format (OCF)](/en-US/docs/Related/EPUB/Reference/Structure/OCF) allows placing the package file and content files directly in the archive root. In practice, placing the package file at the top of a dedicated content directory and keeping all book files inside that directory (or subfolders beneath it) is strongly recommended: it separates book files from container files and avoids issues in reading systems that block access to parent directories outside the package file's folder.
 
