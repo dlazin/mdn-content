@@ -108,7 +108,7 @@ When the navigation document is in the spine, add the HTML [`hidden`](/en-US/doc
 
 ## EPUB 2 navigation formats
 
-The EPUB 3 navigation document replaces both EPUB 2 navigation structures: the standalone XML NCX file (`toc.ncx`, referenced by `<spine toc="...">`) and the `<guide>` element in the package file. You only need to include `toc.ncx` or `<guide>` if you must support older EPUB 2 e-readers.
+The EPUB 3 navigation document replaces both EPUB 2 navigation structures: the standalone XML NCX (Navigation Control file for XML) file (`toc.ncx`, referenced by `<spine toc="...">`) and the `<guide>` element in the package file. You only need to include `toc.ncx` or `<guide>` if you must support older EPUB 2 e-readers.
 
 ## Specifications
 

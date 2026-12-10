@@ -6,10 +6,7 @@ page-type: guide
 sidebar: epub
 ---
 
-EPUB 3 supports audio in two ways:
-
-- Standalone audio clips embedded in [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) content documents with the HTML [`<audio>`](/en-US/docs/Web/HTML/Reference/Elements/audio) element (such as pronunciations, music excerpts, or interviews).
-- Media Overlays (`application/smil+xml`), which synchronize prerecorded human narration with XHTML text elements for a highlighted read-aloud experience.
+EPUB 3 supports audio both as standalone audio clips embedded in [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) content documents with the HTML [`<audio>`](/en-US/docs/Web/HTML/Reference/Elements/audio) element (such as pronunciations, music excerpts, or interviews) and as Media Overlays (`application/smil+xml`), which synchronize prerecorded human narration with XHTML text elements for a highlighted read-aloud experience.
 
 ## Supported audio formats
 
@@ -41,7 +38,7 @@ Include audio clips in an XHTML content document with [`<audio>`](/en-US/docs/We
 
 Whereas `<audio>` places an inline player on the page, Media Overlays synchronize prerecorded narration with XHTML text so reading systems can highlight each sentence or phrase as it plays (common in children's books, language-learning texts, and accessible read-aloud editions).
 
-Media Overlays use a profile of SMIL 3.0 (`application/smil+xml`) built from three main elements:
+Media Overlays use a profile of SMIL (Synchronized Multimedia Integration Language) 3.0 (`application/smil+xml`) built from three main elements:
 
 - `<body>`
   - : The root sequence for the overlay document (optionally taking `epub:textref` and `epub:type`).
@@ -50,7 +47,11 @@ Media Overlays use a profile of SMIL 3.0 (`application/smil+xml`) built from thr
 - `<par>`
   - : Pairs a `<text src="..." />` fragment in the XHTML document with an `<audio src="..." clipBegin="..." clipEnd="..." />` timestamp range in an audio core media type file.
 
-### Media Overlays example
+## Examples
+
+### Synchronized narration with Media Overlays
+
+To synchronize an audio narration track with an XHTML chapter, follow these steps:
 
 1. Add `id` attributes to each synchronized phrase or sentence in `text/chapter-1.xhtml`:
 
@@ -59,7 +60,10 @@ Media Overlays use a profile of SMIL 3.0 (`application/smil+xml`) built from thr
      <h1 id="s1">Chapter 1: Loomings</h1>
      <p>
        <span id="s2">Call me Ishmael.</span>
-       <span id="s3">Some years ago—never mind how long precisely—having little or no money in my purse, I thought I would sail about a little.</span>
+       <span id="s3">
+         Some years ago—never mind how long precisely—having little or no money in my purse,
+         I thought I would sail about a little.
+       </span>
      </p>
    </section>
    ```

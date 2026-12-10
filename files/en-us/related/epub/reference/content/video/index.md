@@ -48,13 +48,15 @@ Declare every referenced file—the video, the `poster` image, and any `<track>`
 
 ## Authoring guidelines
 
+Keep these practical constraints in mind when adding video to an EPUB:
+
 - Design chapters so they still make sense on grayscale e-ink devices that cannot play video. Choose a clear `poster` frame and explain key steps in surrounding prose or a transcript. Do not rely on text placed inside `<video>...</video>` appearing on e-ink devices: most engines recognize `<video>` and show only the `poster` image when video playback is unavailable.
 - Because high-resolution video can push EPUBs past retailer size limits, EPUB 3 allows hosting video outside the container when flagged with [`properties="remote-resources"`](/en-US/docs/Related/EPUB/Reference/Package/Manifest#manifest_item_properties) in the manifest (though remote videos cannot play offline).
 - When bundling MP4 or WebM files inside the EPUB archive, keep clips short and web-optimized, or store them uncompressed (`STORE`) because video streams are already compressed.
 
 ## Specifications
 
-- [EPUB 3.3: Exempt resources — Video and Tracks](https://www.w3.org/TR/epub-33/#exempt-video)
+- [EPUB 3.3: Exempt resources — Video and tracks](https://www.w3.org/TR/epub-33/#exempt-video)
 - [EPUB 3.3: HTML `audio` and `video` fallbacks](https://www.w3.org/TR/epub-33/#sec-fallbacks-audio)
 - [EPUB 3.3: Resource locations](https://www.w3.org/TR/epub-33/#sec-resource-locations)
 

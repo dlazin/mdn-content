@@ -19,6 +19,8 @@ Both content documents and supporting assets must be listed in the [manifest](/e
 
 ## Publication content topics
 
+The following pages cover each content format and authoring feature in EPUB 3:
+
 - [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML)
   - : Authoring chapters in XML-syntax HTML, avoiding XML parsing errors, and embedding [MathML](/en-US/docs/Web/MathML).
 - [SVG](/en-US/docs/Related/EPUB/Reference/Content/SVG)

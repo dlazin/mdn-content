@@ -97,7 +97,9 @@ Package metadata can also include any of the other 12 elements from the Dublin C
   - : A plain-text summary or blurb for the book, often shown on bookstore and library detail pages.
 
     ```xml
-    <dc:description>Ishmael recounts Captain Ahab's obsessive voyage aboard the whaling ship Pequod.</dc:description>
+    <dc:description>
+      Ishmael recounts Captain Ahab's obsessive voyage aboard the whaling ship Pequod.
+    </dc:description>
     ```
 
 - [`<dc:format>`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/)
@@ -174,6 +176,8 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
 
 ### Minimal metadata
 
+This example includes the four required metadata elements alongside a `<dc:creator>` author entry:
+
 ```xml
 <package xmlns="http://www.idpf.org/2007/opf"
          xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -191,6 +195,8 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
 ```
 
 ### Richer metadata with refinements and accessibility fields
+
+This example adds refined creator roles, a BISAC subject code, and Schema.org accessibility metadata:
 
 ```xml
 <package xmlns="http://www.idpf.org/2007/opf"
@@ -212,7 +218,9 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
 
     <dc:publisher>Penguin Classics</dc:publisher>
     <dc:date>1851-10-18</dc:date>
-    <dc:description>Ishmael recounts Captain Ahab's obsessive voyage aboard the whaling ship Pequod.</dc:description>
+    <dc:description>
+      Ishmael recounts Captain Ahab's obsessive voyage aboard the whaling ship Pequod.
+    </dc:description>
 
     <dc:subject id="subj-1">FICTION / Classics</dc:subject>
     <meta refines="#subj-1" property="authority">BISAC</meta>
@@ -223,7 +231,9 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
     <meta property="schema:accessMode">textual</meta>
     <meta property="schema:accessMode">visual</meta>
     <meta property="schema:accessibilityFeature">alternativeText</meta>
-    <meta property="schema:accessibilitySummary">This publication includes structural navigation and image descriptions.</meta>
+    <meta property="schema:accessibilitySummary">
+      This publication includes structural navigation and image descriptions.
+    </meta>
 
     <meta property="dcterms:modified">2023-05-25T12:00:00Z</meta>
   </metadata>

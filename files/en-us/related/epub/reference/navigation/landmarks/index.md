@@ -6,7 +6,9 @@ page-type: guide
 sidebar: epub
 ---
 
-In EPUB 3, landmarks are an optional navigation list inside the [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), marked up with `<nav epub:type="landmarks">`:
+In EPUB 3, landmarks are an optional navigation list inside the [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), marked up with `<nav epub:type="landmarks">`, that identifies major structural entry points for reading systems.
+
+For example, a landmarks list can point to the cover, table of contents, start of content, and reference sections:
 
 ```xml
 <nav epub:type="landmarks" hidden="">
@@ -21,7 +23,7 @@ In EPUB 3, landmarks are an optional navigation list inside the [navigation docu
 </nav>
 ```
 
-While the [table of contents](/en-US/docs/Related/EPUB/Reference/Navigation/TOC) outlines chapters for the reader, landmarks are a short, flat list of structural roles for the reading system—letting apps offer quick-jump shortcuts or open the book directly at Chapter 1 (`bodymatter`) on first launch. A navigation document may contain at most one landmarks list. Do not repeat every chapter in the landmarks list.
+While the [table of contents](/en-US/docs/Related/EPUB/Reference/Navigation/TOC) outlines chapters for the reader, landmarks are a short, flat list of structural roles that let reading apps offer quick-jump shortcuts or open the book directly at Chapter 1 (`bodymatter`) on first launch. A navigation document may contain at most one landmarks list. Do not repeat every chapter in the landmarks list.
 
 ## Landmark rules
 
@@ -30,9 +32,11 @@ The landmarks list follows the [EPUB `<nav>` content rules](/en-US/docs/Related/
 - Keep `<ol>` as a single flat list of `<li>` entries without nested `<ol>` sublists or `<span>` headings.
 - Include an [`epub:type`](/en-US/docs/Related/EPUB/Reference/Content/epub:type) attribute on every `<a>` link, using clear human-readable link text (since some apps show landmark labels directly in menus).
 - Do not include two landmark links with both the same `epub:type` value and the same target URL.
-- Add [`hidden=""`](/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) to the `<nav>` element when the navigation document is [included in the spine](/en-US/docs/Related/EPUB/Reference/Navigation#including_the_navigation_document_in_the_reading_order) so landmarks do not render on the visible Contents page. Unlike the table of contents and page list, landmarks have no DPUB-ARIA `doc-*` role; if rendered visibly without `hidden=""`, label `<nav>` with `aria-labelledby` or `aria-label`.
+- Add [`hidden=""`](/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) to the `<nav>` element when the navigation document is [included in the spine](/en-US/docs/Related/EPUB/Reference/Navigation#including_the_navigation_document_in_the_reading_order) so landmarks do not render on the visible Contents page. Unlike the table of contents and page list, landmarks have no Digital Publishing WAI-ARIA (DPUB-ARIA) `doc-*` role; if rendered visibly without `hidden=""`, label `<nav>` with `aria-labelledby` or `aria-label`.
 
 ## Common landmark `epub:type` values
+
+The following `epub:type` values are most widely recognized on landmark links:
 
 - `bodymatter`
   - : Start of the main text (usually Chapter 1, after the frontmatter). Platforms such as Amazon Kindle (during EPUB conversion) and Apple Books use `bodymatter` to set the initial opening page when a reader opens the book for the first time.

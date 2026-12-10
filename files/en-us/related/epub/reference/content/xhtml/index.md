@@ -46,7 +46,11 @@ Follow three rules when including `<math>` elements:
 - Add `properties="mathml"` to the XHTML file's item in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest):
 
   ```xml
-  <item id="ch2" href="text/chapter-2.xhtml" media-type="application/xhtml+xml" properties="mathml" />
+  <item
+    id="ch2"
+    href="text/chapter-2.xhtml"
+    media-type="application/xhtml+xml"
+    properties="mathml" />
   ```
 
 - Use Presentation MathML (`<mrow>`, `<mi>`, `<mn>`, `<mo>`, `<mfrac>`, `<msup>`, and related elements) for `<math>` children. Content MathML is allowed only inside `<annotation-xml>` within `<semantics>` (with `encoding="MathML-Content"` or `encoding="application/mathml-content+xml"` and `name="contentequiv"`).
@@ -65,6 +69,8 @@ EPUB 3.3 also discourages three HTML elements:
 ## Examples
 
 ### Minimal XHTML chapter
+
+This complete XHTML chapter declares the XHTML and EPUB namespaces, links a stylesheet, and marks up a semantic chapter section:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

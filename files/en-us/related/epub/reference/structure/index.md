@@ -39,6 +39,8 @@ When a user opens an EPUB, the reading system loads its files in four steps:
 
 ## Structural components
 
+The following pages document each part of an EPUB container:
+
 - [Open Container Format](/en-US/docs/Related/EPUB/Reference/Structure/OCF)
   - : The ZIP archive rules, filename restrictions, compression requirements, and URL boundaries.
 - [`mimetype`](/en-US/docs/Related/EPUB/Reference/Structure/mimetype)

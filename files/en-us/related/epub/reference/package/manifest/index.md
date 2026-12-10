@@ -19,7 +19,7 @@ The order of items in the manifest does not affect chapter order; reading order 
 - `id`
   - : An XML identifier for the `<manifest>` element.
 
-## The `<item>` element
+## `<item>` element
 
 The manifest contains one or more self-closing `<item>` elements, each declaring a single resource:
 
@@ -27,7 +27,7 @@ The manifest contains one or more self-closing `<item>` elements, each declaring
 <item id="chapter-1" href="text/chapter-1.xhtml" media-type="application/xhtml+xml" />
 ```
 
-### `<item>` attributes
+Each `<item>` element accepts the following attributes:
 
 - `id`
   - : Required. A unique XML identifier within the package file, referenced by [`<itemref>`](/en-US/docs/Related/EPUB/Reference/Package/Spine) elements in the spine, `fallback` chains, `media-overlay` attributes, and `<meta refines="#...">` elements.
@@ -67,6 +67,8 @@ Separate multiple property tokens with spaces (`properties="mathml svg"`). Item 
 
 ### Manifest with navigation, cover image, font, and feature properties
 
+This example declares a navigation document, cover image, stylesheet, embedded WOFF2 font, illustration, and chapters, including a chapter flagged with `mathml` and `svg` properties:
+
 ```xml
 <manifest>
   <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />
@@ -76,7 +78,11 @@ Separate multiple property tokens with spaces (`properties="mathml svg"`). Item 
   <item id="body-font" href="fonts/literata-regular.woff2" media-type="font/woff2" />
   <item id="map-fig" href="images/nantucket-map.png" media-type="image/png" />
   <item id="ch1" href="text/chapter-1.xhtml" media-type="application/xhtml+xml" />
-  <item id="ch2" href="text/chapter-2.xhtml" media-type="application/xhtml+xml" properties="mathml svg" />
+  <item
+    id="ch2"
+    href="text/chapter-2.xhtml"
+    media-type="application/xhtml+xml"
+    properties="mathml svg" />
 </manifest>
 ```
 

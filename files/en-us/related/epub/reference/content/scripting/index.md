@@ -8,7 +8,7 @@ sidebar: epub
 
 EPUB 3 supports client-side [JavaScript](/en-US/docs/Web/JavaScript) in [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) and [SVG](/en-US/docs/Related/EPUB/Reference/Content/SVG) content documents—for example, for textbook self-check quizzes, interactive diagrams, or data visualizations.
 
-> [!IMPORTANT]
+> [!WARNING]
 > JavaScript support in EPUB reading systems is optional and often disabled for security, privacy, battery life, and pagination stability. Treat JavaScript as progressive enhancement: your book must remain readable and understandable when scripts do not run.
 
 ## Declaring scripted content in the manifest
@@ -18,7 +18,11 @@ Declare external JavaScript files in the [manifest](/en-US/docs/Related/EPUB/Ref
 ```xml
 <manifest>
   <item id="quiz-js" href="scripts/quiz.js" media-type="application/javascript" />
-  <item id="ch4" href="text/chapter-4.xhtml" media-type="application/xhtml+xml" properties="scripted" />
+  <item
+    id="ch4"
+    href="text/chapter-4.xhtml"
+    media-type="application/xhtml+xml"
+    properties="scripted" />
   <!-- other manifest items -->
 </manifest>
 ```
@@ -40,6 +44,8 @@ Because the widget stays inside fixed dimensions, it cannot change chapter lengt
 A spine-level script runs directly inside a top-level content document listed in the [spine](/en-US/docs/Related/EPUB/Reference/Package/Spine). Support for spine-level scripts is mostly limited to fixed-layout books or reflowable books viewed in scrolling mode. In paginated reflowable mode, reading systems often disable spine-level scripts (or switch scripted chapters to scrolling) because DOM changes can push content past the bottom of a paginated column.
 
 ## Security, storage, and XML rules
+
+Keep these security, offline, and XML constraints in mind when scripting EPUBs:
 
 - Reading systems assign each EPUB an isolated origin so scripts in one book cannot read data from another book. Do not assume `localStorage` or cookies persist across sessions.
 - Many reading systems run offline or block `fetch()` and `XMLHttpRequest`. If a script loads remote data, flag the host document's manifest item with [`properties="remote-resources"`](/en-US/docs/Related/EPUB/Reference/Package/Manifest#manifest_item_properties), and obtain user consent before sending any user data.

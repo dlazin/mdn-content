@@ -20,11 +20,48 @@ Subfolders inside the content directory (such as `fonts`, `images`, `styles`, an
 
 A common cause of broken links and missing images in hand-edited EPUBs is using the wrong base folder for relative paths. Relative URLs resolve from one of three base locations depending on which file contains the link:
 
-| File containing the path                                                                                                                                                                                                                       | Path is relative to                                        | Example path to `EPUB/images/cover.jpg`                              |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
-| Files in [`META-INF/`](/en-US/docs/Related/EPUB/Reference/Structure/META-INF) ([`container.xml`](/en-US/docs/Related/EPUB/Reference/Structure/container.xml), [`encryption.xml`](/en-US/docs/Related/EPUB/Reference/Structure/encryption.xml)) | Archive root directory                                     | `EPUB/package.opf` (or `EPUB/fonts/display.otf` in `encryption.xml`) |
-| [Package file](/en-US/docs/Related/EPUB/Reference/Package) (`EPUB/package.opf`)                                                                                                                                                                | Folder containing `package.opf` (`EPUB/`)                  | `images/cover.jpg`                                                   |
-| Content files (`EPUB/text/cover.xhtml`, `EPUB/styles/main.css`)                                                                                                                                                                                | Folder containing that file (`EPUB/text/`, `EPUB/styles/`) | `../images/cover.jpg`                                                |
+<table>
+  <thead>
+    <tr>
+      <th>File containing the path</th>
+      <th>Path is relative to</th>
+      <th>Example path to <code>EPUB/images/cover.jpg</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Files in <a href="/en-US/docs/Related/EPUB/Reference/Structure/META-INF"><code>META-INF/</code></a>
+        (<a href="/en-US/docs/Related/EPUB/Reference/Structure/container.xml"><code>container.xml</code></a>,
+        <a href="/en-US/docs/Related/EPUB/Reference/Structure/encryption.xml"><code>encryption.xml</code></a>)
+      </td>
+      <td>Archive root directory</td>
+      <td>
+        <code>EPUB/package.opf</code> (or <code>EPUB/fonts/display.otf</code> in
+        <code>encryption.xml</code>)
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Package">Package file</a>
+        (<code>EPUB/package.opf</code>)
+      </td>
+      <td>Folder containing <code>package.opf</code> (<code>EPUB/</code>)</td>
+      <td><code>images/cover.jpg</code></td>
+    </tr>
+    <tr>
+      <td>
+        Content files (<code>EPUB/text/cover.xhtml</code>,
+        <code>EPUB/styles/main.css</code>)
+      </td>
+      <td>
+        Folder containing that file (<code>EPUB/text/</code>,
+        <code>EPUB/styles/</code>)
+      </td>
+      <td><code>../images/cover.jpg</code></td>
+    </tr>
+  </tbody>
+</table>
 
 For example, in an archive whose content directory is `EPUB/` (see the directory layout in [EPUB structure](/en-US/docs/Related/EPUB/Reference/Structure)):
 

@@ -29,9 +29,9 @@ Because both list parts of the book in order, it is easy to confuse the spine wi
     - `rtl`: Right-to-left (used for Arabic, Hebrew, and vertically typeset Japanese or Chinese books).
     - `default`: Default when omitted; lets the reading system choose page progression automatically.
 - `toc`
-  - : Legacy EPUB 2 attribute referencing the manifest `id` of an NCX file (`application/x-dtbncx+xml`). Optional in EPUB 3 and used only for backward compatibility with older EPUB 2 devices.
+  - : Legacy EPUB 2 attribute referencing the manifest `id` of an NCX (Navigation Control file for XML) file (`application/x-dtbncx+xml`). Optional in EPUB 3 and used only for backward compatibility with older EPUB 2 devices.
 
-## The `<itemref>` element
+## `<itemref>` element
 
 The spine contains one or more self-closing `<itemref>` elements:
 
@@ -39,7 +39,7 @@ The spine contains one or more self-closing `<itemref>` elements:
 <itemref idref="chapter-1" />
 ```
 
-### `<itemref>` attributes
+Each `<itemref>` element accepts the following attributes:
 
 - `idref`
   - : Required. Matches the `id` of an item in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest). Each manifest `id` can be referenced at most once in the spine.
@@ -57,6 +57,8 @@ The spine contains one or more self-closing `<itemref>` elements:
 ## Examples
 
 ### Minimal spine
+
+This example sequences four XHTML content documents from the manifest while omitting the navigation document and stylesheet from the reading order:
 
 ```xml
 <manifest>
@@ -76,6 +78,8 @@ The spine contains one or more self-closing `<itemref>` elements:
 ```
 
 ### Spine with page-spread hints and non-linear endnotes
+
+This example sets left-to-right page progression, requests right-hand spread placement for the title page and Chapter 1, and marks standalone endnotes as `linear="no"`:
 
 ```xml
 <spine page-progression-direction="ltr">

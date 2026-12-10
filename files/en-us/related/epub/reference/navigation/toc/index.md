@@ -6,7 +6,9 @@ page-type: guide
 sidebar: epub
 ---
 
-In EPUB 3, the table of contents (TOC) is an HTML [`<nav>`](/en-US/docs/Web/HTML/Reference/Elements/nav) element with `epub:type="toc"` inside the book's [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation):
+In EPUB 3, the table of contents (TOC) is a required HTML [`<nav>`](/en-US/docs/Web/HTML/Reference/Elements/nav) element with `epub:type="toc"` inside the book's [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation). Every navigation document must contain exactly one table of contents.
+
+A minimal table of contents looks like this:
 
 ```xml
 <nav epub:type="toc" role="doc-toc" aria-labelledby="toc-heading" id="toc">
@@ -18,7 +20,7 @@ In EPUB 3, the table of contents (TOC) is an HTML [`<nav>`](/en-US/docs/Web/HTML
 </nav>
 ```
 
-Every EPUB [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation) must contain exactly one table of contents. Links in the TOC should follow the same order as the documents in the [spine](/en-US/docs/Related/EPUB/Reference/Package/Spine) and the sections within each document, though the TOC can omit minor frontmatter files and link to multiple subheadings inside a single chapter (see [Spine vs. navigation](/en-US/docs/Related/EPUB/Reference/Package/Spine#spine_vs_navigation)).
+Links in the TOC should follow the same order as the documents in the [spine](/en-US/docs/Related/EPUB/Reference/Package/Spine) and the sections within each document, though the TOC can omit minor frontmatter files and link to multiple subheadings inside a single chapter (see [Spine vs. navigation](/en-US/docs/Related/EPUB/Reference/Package/Spine#spine_vs_navigation)).
 
 ## Structure and elements
 

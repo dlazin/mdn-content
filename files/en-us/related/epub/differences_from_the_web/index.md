@@ -30,7 +30,7 @@ Websites fetch pages, stylesheets, images, and APIs on demand from remote server
 
 ## Book metadata
 
-Book-level bibliographic data (title, author, ISBN, language, publication date) lives in the package [metadata](/en-US/docs/Related/EPUB/Reference/Package/Metadata) rather than in HTML `<meta>` tags.
+Book-level bibliographic data (title, author, ISBN, language, publication date) lives in the package [metadata](/en-US/docs/Related/EPUB/Reference/Package/Metadata) rather than in HTML `<meta>` elements.
 
 ## Reading order
 

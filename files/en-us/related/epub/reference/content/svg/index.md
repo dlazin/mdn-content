@@ -71,11 +71,13 @@ Wrapping a raster cover image in an `<svg>` element with `viewBox` set to the im
     <meta charset="utf-8" />
     <title>Cover</title>
     <style>
-      html, body {
+      html,
+      body {
         margin: 0;
         padding: 0;
         height: 100%;
       }
+
       svg {
         display: block;
         width: 100%;

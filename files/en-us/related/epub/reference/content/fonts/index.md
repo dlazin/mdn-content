@@ -43,21 +43,21 @@ To embed custom fonts in an EPUB:
    @font-face {
      font-family: "Literata";
      src: url("../fonts/literata-regular.woff2") format("woff2");
-     font-weight: 400;
+     font-weight: normal;
      font-style: normal;
    }
 
    @font-face {
      font-family: "Literata";
      src: url("../fonts/literata-italic.woff2") format("woff2");
-     font-weight: 400;
+     font-weight: normal;
      font-style: italic;
    }
 
    @font-face {
      font-family: "Literata";
      src: url("../fonts/literata-bold.woff2") format("woff2");
-     font-weight: 700;
+     font-weight: bold;
      font-style: normal;
    }
 

@@ -6,13 +6,13 @@ page-type: guide
 sidebar: epub
 ---
 
-Every EPUB contains an identical `mimetype` file in the root of the container. Its sole contents are the following ASCII string:
+Every EPUB contains an identical `mimetype` file in the root of the container that tells reading systems and operating systems the ZIP archive is an EPUB rather than a generic archive of compressed files.
+
+Its sole contents are the following ASCII string:
 
 ```plain
 application/epub+zip
 ```
-
-This file tells reading systems and operating systems that the ZIP container is an EPUB rather than a generic archive of compressed files.
 
 ## Purpose
 
@@ -39,4 +39,4 @@ For command-line `zip` instructions that add `mimetype` with these flags, see [I
 ## See also
 
 - [Media types (MIME types)](/en-US/docs/Web/HTTP/Guides/MIME_types)
-- [Common MIME types](/en-US/docs/Web/HTTP/Guides/MIME_types/Common_types)
+- [Common media types](/en-US/docs/Web/HTTP/Guides/MIME_types/Common_types)

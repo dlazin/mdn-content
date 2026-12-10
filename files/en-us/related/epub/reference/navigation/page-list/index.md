@@ -6,7 +6,9 @@ page-type: guide
 sidebar: epub
 ---
 
-In EPUB 3, a page list is an optional navigation list inside the [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), marked up with `<nav epub:type="page-list">`:
+In EPUB 3, a page list is an optional navigation list inside the [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), marked up with `<nav epub:type="page-list">`, that maps static page numbers to page-break anchors inside chapters.
+
+For example, a page list links each page label to its corresponding anchor:
 
 ```xml
 <nav epub:type="page-list" hidden="">
@@ -20,7 +22,7 @@ In EPUB 3, a page list is an optional navigation list inside the [navigation doc
 </nav>
 ```
 
-Because reflowable pagination shifts whenever a reader changes font size, margins, or screen width, a page list links to fixed page-break markers inside the chapters—usually matching a print edition, or static reference pages created for a digital-only book—so students, book clubs, and citations can jump to the exact same passage on any device. A navigation document may contain at most one page list.
+Because reflowable pagination shifts whenever a reader changes font size, margins, or screen width, fixed page-break markers—usually matching a print edition, or static reference pages created for a digital-only book—let students, book clubs, and citations jump to the exact same passage on any device. A navigation document may contain at most one page list.
 
 ## Page list rules
 
@@ -49,7 +51,7 @@ Each link in the page list points to an anchor inside an [XHTML](/en-US/docs/Rel
 
 Using an empty `<span>` (inside inline text) or `<div>` (between blocks) with `aria-label` keeps page numbers invisible in reflowed prose while giving reading apps and screen readers the exact location and spoken number of each break. Keep `aria-label` to the page number itself (`aria-label="2"`) so screen readers do not announce "page page 2".
 
-When your EPUB includes static page breaks, [EPUB Accessibility 1.1](https://www.w3.org/TR/epub-a11y-11/#sec-page-nav) requires identifying their source in the [package metadata](/en-US/docs/Related/EPUB/Reference/Package/Metadata) with `<meta property="pageBreakSource">` (using `"none"` if the page breaks were created for a digital-only edition with no print counterpart):
+When your EPUB includes static page breaks, [EPUB Accessibility 1.1](https://www.w3.org/TR/epub-a11y-11/#sec-page-nav) requires identifying their source in the [package metadata](/en-US/docs/Related/EPUB/Reference/Package/Metadata) with `<meta property="pageBreakSource">` (using `none` if the page breaks were created for a digital-only edition with no print counterpart):
 
 ```xml
 <meta property="pageBreakSource">urn:isbn:9780142437247</meta>

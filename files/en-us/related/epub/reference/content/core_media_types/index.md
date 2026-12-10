@@ -14,25 +14,161 @@ Resources outside the core media types list are either [foreign resources](#fore
 
 The table lists all core media types defined in EPUB 3.3. Where legacy aliases exist, use the preferred `media-type` in new EPUB 3 files.
 
-| Category           | Resource type                                                                    | Preferred `media-type`     | Legacy `media-type` aliases                            |
-| ------------------ | -------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------ |
-| Content documents  | [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) content documents      | `application/xhtml+xml`    | None                                                   |
-| Images             | GIF images                                                                       | `image/gif`                | None                                                   |
-| Images             | JPEG images                                                                      | `image/jpeg`               | None                                                   |
-| Images             | PNG images                                                                       | `image/png`                | None                                                   |
-| Images             | [SVG](/en-US/docs/Related/EPUB/Reference/Content/SVG) documents and images       | `image/svg+xml`            | None                                                   |
-| Images             | WebP images                                                                      | `image/webp`               | None                                                   |
-| Audio              | MP3 audio                                                                        | `audio/mpeg`               | None                                                   |
-| Audio              | AAC LC audio in MP4 container                                                    | `audio/mp4`                | None                                                   |
-| Audio              | Opus audio in Ogg container                                                      | `audio/ogg; codecs=opus`   | None                                                   |
-| Stylesheets        | [CSS](/en-US/docs/Related/EPUB/Reference/Content/CSS) stylesheets                | `text/css`                 | None                                                   |
-| Fonts              | [TrueType fonts](/en-US/docs/Related/EPUB/Reference/Content/Fonts) (`.ttf`)      | `font/ttf`                 | `application/font-sfnt`                                |
-| Fonts              | [OpenType fonts](/en-US/docs/Related/EPUB/Reference/Content/Fonts) (`.otf`)      | `font/otf`                 | `application/font-sfnt`, `application/vnd.ms-opentype` |
-| Fonts              | [WOFF fonts](/en-US/docs/Related/EPUB/Reference/Content/Fonts) (`.woff`)         | `font/woff`                | `application/font-woff`                                |
-| Fonts              | [WOFF2 fonts](/en-US/docs/Related/EPUB/Reference/Content/Fonts) (`.woff2`)       | `font/woff2`               | None                                                   |
-| Scripts            | [JavaScript](/en-US/docs/Related/EPUB/Reference/Content/Scripting)               | `application/javascript`   | `application/ecmascript`, `text/javascript`            |
-| Synchronized audio | [SMIL Media Overlay](/en-US/docs/Related/EPUB/Reference/Content/Audio) documents | `application/smil+xml`     | None                                                   |
-| Legacy navigation  | EPUB 2 NCX table of contents                                                     | `application/x-dtbncx+xml` | None                                                   |
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Resource type</th>
+      <th>Preferred <code>media-type</code></th>
+      <th>Legacy <code>media-type</code> aliases</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Content documents</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/XHTML">XHTML</a>
+        content documents
+      </td>
+      <td><code>application/xhtml+xml</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Images</td>
+      <td>GIF images</td>
+      <td><code>image/gif</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Images</td>
+      <td>JPEG images</td>
+      <td><code>image/jpeg</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Images</td>
+      <td>PNG images</td>
+      <td><code>image/png</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Images</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/SVG">SVG</a>
+        documents and images
+      </td>
+      <td><code>image/svg+xml</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Images</td>
+      <td>WebP images</td>
+      <td><code>image/webp</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Audio</td>
+      <td>MP3 audio</td>
+      <td><code>audio/mpeg</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Audio</td>
+      <td>AAC LC audio in MP4 container</td>
+      <td><code>audio/mp4</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Audio</td>
+      <td>Opus audio in Ogg container</td>
+      <td><code>audio/ogg; codecs=opus</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Stylesheets</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/CSS">CSS</a>
+        stylesheets
+      </td>
+      <td><code>text/css</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Fonts</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/Fonts"
+          >TrueType fonts</a
+        >
+        (<code>.ttf</code>)
+      </td>
+      <td><code>font/ttf</code></td>
+      <td><code>application/font-sfnt</code></td>
+    </tr>
+    <tr>
+      <td>Fonts</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/Fonts"
+          >OpenType fonts</a
+        >
+        (<code>.otf</code>)
+      </td>
+      <td><code>font/otf</code></td>
+      <td>
+        <code>application/font-sfnt</code>,
+        <code>application/vnd.ms-opentype</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Fonts</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/Fonts"
+          >WOFF fonts</a
+        >
+        (<code>.woff</code>)
+      </td>
+      <td><code>font/woff</code></td>
+      <td><code>application/font-woff</code></td>
+    </tr>
+    <tr>
+      <td>Fonts</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/Fonts"
+          >WOFF2 fonts</a
+        >
+        (<code>.woff2</code>)
+      </td>
+      <td><code>font/woff2</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Scripts</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/Scripting"
+          >JavaScript</a
+        >
+      </td>
+      <td><code>application/javascript</code></td>
+      <td><code>application/ecmascript</code>, <code>text/javascript</code></td>
+    </tr>
+    <tr>
+      <td>Synchronized audio</td>
+      <td>
+        <a href="/en-US/docs/Related/EPUB/Reference/Content/Audio"
+          >SMIL Media Overlay</a
+        >
+        documents
+      </td>
+      <td><code>application/smil+xml</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td>Legacy navigation</td>
+      <td>EPUB 2 NCX table of contents</td>
+      <td><code>application/x-dtbncx+xml</code></td>
+      <td>None</td>
+    </tr>
+  </tbody>
+</table>
 
 > [!NOTE]
 > Support for core media types still depends on device capabilities and software versions. Audio-only reading systems do not render images or fonts, speakerless e-ink devices cannot play audio clips, and older e-readers and retailer ingestion systems often reject WebP (`image/webp`)—avoid using `image/webp` for `properties="cover-image"`, and prefer JPEG or PNG instead.
@@ -78,7 +214,11 @@ When an element has no built-in HTML fallback (or when a foreign document appear
 
 ```xml
 <manifest>
-  <item id="diagram-pdf" href="docs/diagram.pdf" media-type="application/pdf" fallback="diagram-xhtml" />
+  <item
+    id="diagram-pdf"
+    href="docs/diagram.pdf"
+    media-type="application/pdf"
+    fallback="diagram-xhtml" />
   <item id="diagram-xhtml" href="text/diagram.xhtml" media-type="application/xhtml+xml" />
   <!-- other manifest items -->
 </manifest>

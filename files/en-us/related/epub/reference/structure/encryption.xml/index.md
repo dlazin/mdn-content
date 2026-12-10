@@ -29,6 +29,8 @@ The following example declares an obfuscated font:
 </encryption>
 ```
 
+The example uses the following elements:
+
 - `<encryption>`
   - : Required root element in the `urn:oasis:names:tc:opendocument:xmlns:container` namespace. Contains one or more `<EncryptedData>` or `<EncryptedKey>` elements in any order. (`<EncryptedKey>` is used only for DRM, not font obfuscation.)
 
@@ -49,9 +51,9 @@ To obfuscate a font:
 
 1. Strip all XML whitespace characters (`U+0020`, `U+0009`, `U+000D`, and `U+000A`) from the book's primary [`<dc:identifier>`](/en-US/docs/Related/EPUB/Reference/Package/Metadata) (referenced by `unique-identifier` on `<package>`) and compute the 20-byte SHA-1 digest of its UTF-8 bytes. This obfuscation key must not be included in `encryption.xml`.
 
-2. Before compressing the font into the ZIP archive, XOR the first 1,040 bytes of the raw font file (or the entire file if shorter than 1,040 bytes) against the repeating 20-byte SHA-1 key, leaving the rest of the file unchanged. (Because obfuscation only XORs the file header rather than encrypting the full stream, obfuscated fonts can still be Deflate-compressed in the ZIP archive.)
+2. Before compressing the font into the ZIP archive, XOR the first 1040 bytes of the raw font file (or the entire file if shorter than 1040 bytes) against the repeating 20-byte SHA-1 key, leaving the rest of the file unchanged. (Because obfuscation only XORs the file header rather than encrypting the full stream, obfuscated fonts can still be Deflate-compressed in the ZIP archive.)
 
-3. Identify the font file in an `<EncryptedData>` element in `encryption.xml` with `Algorithm="http://www.idpf.org/2008/embedding"` and a `URI` relative to the container root. Only font [core media type](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types) may use this algorithm.
+3. Identify the font file in an `<EncryptedData>` element in `encryption.xml` with `Algorithm="http://www.idpf.org/2008/embedding"` and a `URI` relative to the container root. Only font [core media types](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types) may use this algorithm.
 
 The obfuscated font must also be declared in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest).
 

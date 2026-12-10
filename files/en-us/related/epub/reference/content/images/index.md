@@ -12,13 +12,15 @@ EPUB 3 supports standard web raster and vector image formats for illustrations, 
 
 EPUB 3 defines five image [core media types](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types):
 
-| Format                                                         | Media type      | Typical use cases                                                                         |
-| -------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------- |
-| JPEG (`.jpg`, `.jpeg`)                                         | `image/jpeg`    | Photographs, painted illustrations, and full-color cover art                              |
-| PNG (`.png`)                                                   | `image/png`     | Screenshots, graphics with transparency, and sharp edges                                  |
-| WebP (`.webp`)                                                 | `image/webp`    | Lossy or lossless photographs and illustrations at smaller file sizes (added in EPUB 3.3) |
-| GIF (`.gif`)                                                   | `image/gif`     | Simple legacy graphics (prefer PNG or SVG for static artwork)                             |
-| [SVG](/en-US/docs/Related/EPUB/Reference/Content/SVG) (`.svg`) | `image/svg+xml` | Line art, diagrams, maps, logos, and scalable ornaments                                   |
+| Format                 | Media type      | Typical use cases                                                                         |
+| ---------------------- | --------------- | ----------------------------------------------------------------------------------------- |
+| JPEG (`.jpg`, `.jpeg`) | `image/jpeg`    | Photographs, painted illustrations, and full-color cover art                              |
+| PNG (`.png`)           | `image/png`     | Screenshots, graphics with transparency, and sharp edges                                  |
+| WebP (`.webp`)         | `image/webp`    | Lossy or lossless photographs and illustrations at smaller file sizes (added in EPUB 3.3) |
+| GIF (`.gif`)           | `image/gif`     | Simple legacy graphics (prefer PNG or SVG for static artwork)                             |
+| [SVG][svg] (`.svg`)    | `image/svg+xml` | Line art, diagrams, maps, logos, and scalable ornaments                                   |
+
+[svg]: /en-US/docs/Related/EPUB/Reference/Content/SVG
 
 Because `image/webp` was added in EPUB 3.3, older EPUB 3 e-readers and some retailer cover-ingestion tools may not render WebP images. JPEG and PNG remain the safest choices for cover thumbnails and maximum device compatibility. For non-core formats such as AVIF (`image/avif`), provide a [`<picture>` fallback](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types#html_intrinsic_fallbacks_recommended) to a core image format.
 
@@ -36,6 +38,8 @@ Embed images in [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) conten
   <figcaption>Whaling vessels fitting out at Nantucket.</figcaption>
 </figure>
 ```
+
+Keep these image authoring practices in mind:
 
 - Write concise `alt` text for every image that conveys information, describing what the image shows rather than repeating `<figcaption>` verbatim. Use `alt=""` (optionally with `role="presentation"`) on purely decorative dividers or flourishes.
 - Check transparent PNGs and SVGs in dark mode: pure black line art (`#000000`) on a transparent background disappears against dark reading themes. Add a light background or halo behind dark ink, or use [inline SVG](/en-US/docs/Related/EPUB/Reference/Content/SVG) with `currentColor`.
@@ -74,5 +78,5 @@ Most EPUB 3 books declare their cover in two places:
 
 ## See also
 
-- [`<img>`: The Image Embed element](/en-US/docs/Web/HTML/Reference/Elements/img)
-- [`<picture>`: The Picture element](/en-US/docs/Web/HTML/Reference/Elements/picture)
+- [`<img>` HTML image embed element](/en-US/docs/Web/HTML/Reference/Elements/img)
+- [`<picture>` HTML picture element](/en-US/docs/Web/HTML/Reference/Elements/picture)
