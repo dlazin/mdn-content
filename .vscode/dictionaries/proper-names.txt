@@ -124,6 +124,7 @@ Coleoptera
 Colomb
 Comeau
 Conde
+Corlears
 Coyier
 Cratchit
 Crockford
@@ -365,6 +366,7 @@ LINDDUN
 Lindenberg
 Lindesay
 Liskov
+Literata
 Lorc
 Lorde
 Loycom
@@ -470,6 +472,7 @@ Paletton
 Parecki
 Pell
 Penadés
+Pequod
 Pereira
 Perlin
 Petrov
@@ -500,6 +503,7 @@ Rahman
 Ramesh
 Rapp
 Rauschmayer
+Readium
 Realtek
 Recep
 Redbeard
@@ -592,6 +596,7 @@ Termes
 Tetris
 TeXbook
 TeXmacs
+Thema
 Theora
 Tidwell
 Tink

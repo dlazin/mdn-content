@@ -48,6 +48,8 @@ autoplaying
 autoplays
 AZERTY
 backbuffer
+backlink
+backmatter
 backpressures
 backronym
 barcodes
@@ -59,6 +61,7 @@ bignums
 bikeshedding
 bilevel
 bioinformatics
+BISAC
 biscotti
 bitfield
 bitmapped
@@ -147,6 +150,7 @@ datalists
 datestamped
 DBFS
 DCDM
+DCMES
 debiased
 decodability
 Deinonychus
@@ -176,6 +180,7 @@ doctypes
 doorhanger
 dotless
 DPIA
+DPUB
 dragonfish
 dyscalculia
 EBNF
@@ -297,6 +302,7 @@ ICANN
 iconset
 idents
 IDOR
+IDPF
 IERS
 immediates
 IMSC
@@ -446,6 +452,7 @@ NSPR
 NTLM
 NTSC
 OCSP
+OEBPS
 OFCOM
 offsetted
 ogonek
@@ -453,6 +460,7 @@ old-timey
 Omnibox
 OMTA
 Ondemand
+ONIX
 OOCSS
 OOJS
 OPFS
@@ -517,6 +525,7 @@ precomposed
 preconnecting
 preconnects
 predeclared
+predesigned
 preffed
 prefixless
 preflighted
@@ -565,9 +574,12 @@ reauthentication
 redirections
 redisplaying
 refbox
+reflowable
+refreshable
 regionless
 reimplementation
 relatedly
+relators
 remarketing
 remotable
 renderable
@@ -669,6 +681,7 @@ spatializations
 spatialize
 spatialized
 SPDY
+speakerless
 spearphishing
 speedwalk
 spinbuttons
@@ -835,6 +848,7 @@ underlyingly
 underover
 underscript
 underscripts
+unembedded
 unergonomic
 unergonomically
 unfiled
@@ -910,6 +924,7 @@ websafe
 WECG
 well-formedness
 WGSL
+whaleman
 whitepoint
 whizzy
 WHOIS
