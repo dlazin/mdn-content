@@ -333,6 +333,7 @@ indexeddb-examples
 indexifembedded
 inputreport
 inputsourceschange
+installresult
 interestfor
 intitle
 intl.uidirection.locale
@@ -569,6 +570,7 @@ onefive
 onendstreaming
 ongesturestart
 onInputCancelled
+oninstallresult
 oninterest
 onlocation
 onloseinterest
