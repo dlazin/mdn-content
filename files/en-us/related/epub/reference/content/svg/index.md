@@ -87,18 +87,19 @@ Wrapping a raster cover image in an `<svg>` element with `viewBox` set to the im
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
          viewBox="0 0 1600 2560"
          preserveAspectRatio="xMidYMid meet"
          role="img"
          aria-labelledby="cover-title">
       <title id="cover-title">Cover: Moby-Dick by Herman Melville</title>
-      <image width="1600" height="2560" href="../images/cover.jpg" />
+      <image width="1600" height="2560" xlink:href="../images/cover.jpg" />
     </svg>
   </body>
 </html>
 ```
 
-If you need compatibility with older SVG 1.1 e-readers that do not recognize bare `href` on `<image>`, declare `xmlns:xlink="http://www.w3.org/1999/xlink"` on `<svg>` and use `xlink:href="../images/cover.jpg"`. Remember to set `properties="svg"` on the cover page and `properties="cover-image"` on the cover image in the [manifest](/en-US/docs/Related/EPUB/Reference/Content/Images#cover_images).
+This example uses `xlink:href` (with `xmlns:xlink="http://www.w3.org/1999/xlink"`) rather than bare `href` because both SVG 1.1 and SVG 2 reading systems support `xlink:href`, whereas older e-ink engines ignore SVG 2's bare `href` on `<image>`. Remember to set `properties="svg"` on the cover page and `properties="cover-image"` on the cover image in the [manifest](/en-US/docs/Related/EPUB/Reference/Content/Images#cover_images).
 
 ## Specifications
 

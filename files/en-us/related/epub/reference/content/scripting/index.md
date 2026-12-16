@@ -13,11 +13,11 @@ EPUB 3 supports client-side [JavaScript](/en-US/docs/Web/JavaScript) in [XHTML](
 
 ## Declaring scripted content in the manifest
 
-Declare external JavaScript files in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest) with `media-type="application/javascript"` (or `text/javascript`), and add [`properties="scripted"`](/en-US/docs/Related/EPUB/Reference/Package/Manifest#manifest_item_properties) to any XHTML or SVG manifest item containing executable `<script>` elements or HTML `<form>` elements:
+Declare external JavaScript files in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest) with `media-type="text/javascript"` (the legacy aliases `application/javascript` and `application/ecmascript` are also valid core media types), and add [`properties="scripted"`](/en-US/docs/Related/EPUB/Reference/Package/Manifest#manifest_item_properties) to any XHTML or SVG manifest item containing executable `<script>` elements or HTML `<form>` elements:
 
 ```xml
 <manifest>
-  <item id="quiz-js" href="scripts/quiz.js" media-type="application/javascript" />
+  <item id="quiz-js" href="scripts/quiz.js" media-type="text/javascript" />
   <item
     id="ch4"
     href="text/chapter-4.xhtml"

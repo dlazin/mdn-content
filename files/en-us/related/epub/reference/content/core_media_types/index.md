@@ -147,8 +147,8 @@ The table lists all core media types defined in EPUB 3.3. Where legacy aliases e
           >JavaScript</a
         >
       </td>
-      <td><code>application/javascript</code></td>
-      <td><code>application/ecmascript</code>, <code>text/javascript</code></td>
+      <td><code>text/javascript</code></td>
+      <td><code>application/javascript</code>, <code>application/ecmascript</code></td>
     </tr>
     <tr>
       <td>Synchronized audio</td>
