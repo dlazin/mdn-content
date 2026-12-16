@@ -170,8 +170,10 @@ The table lists all core media types defined in EPUB 3.3. Where legacy aliases e
   </tbody>
 </table>
 
-> [!NOTE]
-> Support for core media types still depends on device capabilities and software versions. Audio-only reading systems do not render images or fonts, speakerless e-ink devices cannot play audio clips, and older e-readers and retailer ingestion systems often reject WebP (`image/webp`)—avoid using `image/webp` for `properties="cover-image"`, and prefer JPEG or PNG instead.
+Support for core media types still depends on device capabilities: audio-only reading systems do not render images or fonts, and speakerless e-ink devices cannot play audio clips.
+
+> [!WARNING]
+> Two EPUB 3.3 core media types have narrower legacy support in retail pipelines. Avoid using WebP (`image/webp`) for `properties="cover-image"`, as older e-readers and retailer ingestion systems often reject WebP covers (prefer JPEG or PNG). Likewise, avoid using Opus (`audio/ogg; codecs=opus`) in commercial retail EPUBs unless you know your target reading systems and distributor validators run EPUB 3.3 and EPUBCheck 5 or later, as older validators and pipelines may reject its `; codecs=` parameter or fail to play Ogg Opus audio.
 
 ## Content documents vs. spine items
 

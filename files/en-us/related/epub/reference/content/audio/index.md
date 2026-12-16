@@ -20,6 +20,9 @@ EPUB 3 defines three audio [core media types](/en-US/docs/Related/EPUB/Reference
 
 MP3 (`audio/mpeg`) and AAC (`audio/mp4`) have the widest support across mobile, desktop, and web reading systems. Non-core audio formats such as FLAC require a child `<source>` fallback to a core audio format (see [HTML intrinsic fallbacks](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types#html_intrinsic_fallbacks_recommended)).
 
+> [!WARNING]
+> Avoid using Opus (`audio/ogg; codecs=opus`) in commercial retail EPUBs unless you know your target reading systems and distributor validators run EPUB 3.3 and EPUBCheck 5 or later. Opus is the only EPUB core media type whose `media-type` string includes a `; codecs=` parameter, and older EPUBCheck releases, distributor ingestion pipelines, and reading systems may reject it or fail to play Ogg Opus audio.
+
 ## Embedding audio clips in XHTML
 
 Include audio clips in an XHTML content document with [`<audio>`](/en-US/docs/Web/HTML/Reference/Elements/audio), using XML attribute syntax (`controls="controls"` rather than bare `controls`), and declare every audio file in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest):

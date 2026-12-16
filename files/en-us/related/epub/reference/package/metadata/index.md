@@ -170,6 +170,8 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
     <link rel="record" href="meta/onix.xml" media-type="application/xml" properties="onix" />
     ```
 
+    EPUB 3.3 deprecates the legacy `rel="onix-record"` keyword in favor of `rel="record"` with `properties="onix"`. If you integrate with older distributor pipelines that check specifically for `onix-record`, you can include both tokens (`rel="record onix-record"`), though `onix-record` may trigger a deprecation warning during validation.
+
     Standalone metadata files referenced by `<link>` inside the archive must be stored outside `META-INF` and must not be listed in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest).
 
 ## Examples

@@ -58,7 +58,12 @@ When your EPUB includes static page breaks, [EPUB Accessibility 1.1](https://www
 <meta property="schema:accessibilityFeature">pageNavigation</meta>
 ```
 
-(`pageBreakSource` replaces the older `<dc:source>` plus `<meta property="source-of">pagination</meta>` pattern.)
+For backward compatibility with older reading systems and accessibility audit tools that do not recognize `pageBreakSource`, you can also include the legacy `<dc:source>` and `source-of` pattern alongside `pageBreakSource` when the page breaks come from a print edition:
+
+```xml
+<dc:source id="src-id">urn:isbn:9780142437247</dc:source>
+<meta refines="#src-id" property="source-of">pagination</meta>
+```
 
 ## Specifications
 
