@@ -65,7 +65,7 @@ Every package file has a root `<package>` element in the `http://www.idpf.org/20
     </package>
     ```
 
-    EPUB 3 reserves `a11y:`, `dcterms:`, `marc:`, `media:`, `onix:`, `rendition:`, `schema:`, and `xsd:` automatically in package files, so you do not have to declare them in `prefix`.
+    EPUB 3 reserves `a11y:`, `dcterms:`, `marc:`, `media:`, `onix:`, `rendition:`, `schema:`, and `xsd:` automatically in package files, so you do not have to declare them in `prefix` (and should not override their URLs). However, EPUB 3.3 cautions that older validators and tools may reject undeclared prefixes—especially newer ones like `a11y:`—so declaring them explicitly in `prefix` improves compatibility.
 - `id`
   - : Optional XML identifier for the `<package>` element.
 
