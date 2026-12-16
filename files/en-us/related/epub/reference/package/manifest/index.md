@@ -49,7 +49,7 @@ The `properties` attribute on `<item>` tells reading systems which files serve s
 - `nav`
   - : Identifies the book's [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation). Exactly one item in the manifest must declare `properties="nav"`, and its `media-type` must be `application/xhtml+xml`.
 - `cover-image`
-  - : Identifies the [cover image](/en-US/docs/Related/EPUB/Reference/Content/Images#cover_images) displayed on the reading app's bookshelf. Optional; allowed on at most one item. Avoid using `image/webp` for `properties="cover-image"`, as older e-readers and many retailer ingestion pipelines require JPEG or PNG covers.
+  - : Identifies the [cover image](/en-US/docs/Related/EPUB/Reference/Content/Images#cover_images) displayed on the reading app's bookshelf. Optional; allowed on at most one item. Avoid using `image/webp`, `image/avif`, or `image/jxl` for `properties="cover-image"`, as older e-readers and many retailer ingestion pipelines require JPEG or PNG covers.
 - `mathml`
   - : Required on any content document item that contains [MathML](/en-US/docs/Related/EPUB/Reference/Content/XHTML#embedded_mathml) markup.
 - `svg`
@@ -88,7 +88,7 @@ This example declares a navigation document, cover image, stylesheet, embedded W
 
 ## Specifications
 
-- [EPUB 3.3: The `manifest` element](https://www.w3.org/TR/epub-33/#sec-manifest-elem)
-- [EPUB 3.3: The `item` element](https://www.w3.org/TR/epub-33/#sec-item-elem)
-- [EPUB 3.3: Manifest properties vocabulary](https://www.w3.org/TR/epub-33/#app-item-properties-vocab)
-- [EPUB 3.3: Core media types](https://www.w3.org/TR/epub-33/#sec-core-media-types)
+- [EPUB 3.4: The `manifest` element](https://www.w3.org/TR/epub/#sec-manifest-elem)
+- [EPUB 3.4: The `item` element](https://www.w3.org/TR/epub/#sec-item-elem)
+- [EPUB 3.4: Manifest properties vocabulary](https://www.w3.org/TR/epub/#app-item-properties-vocab)
+- [EPUB 3.4: Core media types](https://www.w3.org/TR/epub/#sec-core-media-types)

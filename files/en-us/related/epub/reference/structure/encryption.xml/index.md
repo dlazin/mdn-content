@@ -32,7 +32,7 @@ The following example declares an obfuscated font:
 The example uses the following elements:
 
 - `<encryption>`
-  - : Required root element in the `urn:oasis:names:tc:opendocument:xmlns:container` namespace. Contains one or more `<EncryptedData>` or `<EncryptedKey>` elements in any order. (`<EncryptedKey>` is used only for DRM, not font obfuscation.)
+  - : Required root element in the `urn:oasis:names:tc:opendocument:xmlns:container` namespace. Contains one or more `<EncryptedData>` elements and zero or more `<EncryptedKey>` elements in any order. (`<EncryptedKey>` is used only for DRM, not font obfuscation.)
 
 - `<EncryptedData>`
   - : Describes one encrypted or obfuscated file in the archive. For font obfuscation, each `<EncryptedData>` contains one `<EncryptionMethod>` element and one `<CipherData>` element.
@@ -44,6 +44,9 @@ The example uses the following elements:
   - : Gives the path to the encrypted or obfuscated file relative to the archive root (see [Relative paths across an EPUB](/en-US/docs/Related/EPUB/Reference/Structure/Content#relative_paths_across_an_epub)).
 
 ## Font obfuscation
+
+> [!WARNING]
+> EPUB 3.4 classifies font obfuscation as an outdated feature. Because it relies on SHA-1—which NIST advises phasing out by the end of 2030—the W3C does not intend to support font obfuscation in new EPUB publications past 2030 (though reading systems will continue supporting deobfuscation for existing books). Prefer WOFF2 compression, embedded licensing metadata, or glyph subsetting where permitted.
 
 Some font foundries permit embedding a font in an EPUB only if the font file is tied to the book so it cannot be unzipped and installed elsewhere. Although obfuscation is not cryptographic encryption, EPUB uses `encryption.xml` to tell reading systems which [embedded fonts](/en-US/docs/Related/EPUB/Reference/Content/Fonts) are obfuscated.
 
@@ -67,7 +70,7 @@ Font obfuscation has two important limits:
 
 Password-protected ZIP encryption is not permitted in [OCF](/en-US/docs/Related/EPUB/Reference/Structure/OCF). Instead, OCF encrypts individual files, leaving the archive's directory tree, filenames, [`mimetype`](/en-US/docs/Related/EPUB/Reference/Structure/mimetype), [`META-INF`](/en-US/docs/Related/EPUB/Reference/Structure/META-INF) directory, and [package file](/en-US/docs/Related/EPUB/Reference/Package) unencrypted. Reading systems can then inspect metadata and decrypt chapters on demand.
 
-EPUB 3.3 standardizes only the `encryption.xml` container syntax, not a specific DRM system. Retailers and library platforms apply their own DRM profiles in `encryption.xml` during distribution. Because reading systems are not required to decrypt encrypted resources, a DRM-encrypted EPUB opens only in reading apps that support that ecosystem's DRM.
+EPUB 3.4 standardizes only the `encryption.xml` container syntax, not a specific DRM system. Retailers and library platforms apply their own DRM profiles in `encryption.xml` during distribution. Because reading systems are not required to decrypt encrypted resources, a DRM-encrypted EPUB opens only in reading apps that support that ecosystem's DRM.
 
 Before encryption, text files should be Deflate-compressed. Inside [`<EncryptionProperties>`](https://www.w3.org/TR/xmlenc-core1/#sec-EncryptionProperties), their initial size should be recorded with `<Compression Method="8" OriginalLength="..." />`. Already-compressed audio and video files should not be recompressed. Encrypted files should then be stored uncompressed.
 
@@ -75,9 +78,9 @@ If files are digitally signed in `META-INF/signatures.xml` as well as encrypted,
 
 ## Specifications
 
-- [EPUB 3.3: Encryption file (`encryption.xml`)](https://www.w3.org/TR/epub-33/#sec-container-metainf-encryption.xml)
-- [EPUB 3.3: Font obfuscation](https://www.w3.org/TR/epub-33/#sec-font-obfuscation)
-- [EPUB Reading Systems 3.3: Font obfuscation](https://www.w3.org/TR/epub-rs-33/#sec-container-fobfus)
+- [EPUB 3.4: Encryption file (`encryption.xml`)](https://www.w3.org/TR/epub/#sec-container-metainf-encryption.xml)
+- [EPUB 3.4: Font obfuscation](https://www.w3.org/TR/epub/#sec-font-obfuscation)
+- [EPUB Reading Systems 3.4: Font obfuscation](https://www.w3.org/TR/epub-rs/#sec-container-fobfus)
 - [XML Encryption Syntax and Processing Version 1.1](https://www.w3.org/TR/xmlenc-core1/)
 - [XML Signature Syntax and Processing Version 1.1](https://www.w3.org/TR/xmldsig-core1/)
 - [XML Signature Decryption Transform](https://www.w3.org/TR/xmlenc-decrypt/)

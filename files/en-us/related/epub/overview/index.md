@@ -5,7 +5,7 @@ page-type: guide
 sidebar: epub
 ---
 
-EPUB (Electronic Publication) is the open, vendor-neutral file format for digital books (ebooks) and publications, standardized by the [World Wide Web Consortium (W3C)](https://www.w3.org/TR/epub-33/). An EPUB packages [XHTML](/en-US/docs/Glossary/XHTML) text and optional [CSS](/en-US/docs/Web/CSS) stylesheets, images, fonts, audio, or video—along with [XML](/en-US/docs/Web/XML/Guides/XML_introduction) metadata and navigation files—into a single compressed archive that works offline across phones, tablets, computers, and dedicated e-readers.
+EPUB (Electronic Publication) is the open, vendor-neutral file format for digital books (ebooks) and publications, standardized by the [World Wide Web Consortium (W3C)](https://www.w3.org/publishing/epub3/). An EPUB packages [XHTML](/en-US/docs/Glossary/XHTML) text and optional [CSS](/en-US/docs/Web/CSS) stylesheets, images, fonts, audio, or video—along with [XML](/en-US/docs/Web/XML/Guides/XML_introduction) metadata and navigation files—into a single compressed archive that works offline across phones, tablets, computers, and dedicated e-readers.
 
 ## Reflow vs. fixed layout
 
@@ -13,15 +13,15 @@ Unlike a PDF, which locks every page to fixed dimensions, a reflowable EPUB adap
 
 For reflowable books, reading systems generally let users change typefaces, line spacing, margins, and color themes (such as dark mode or sepia), or read the book with a screen reader, refreshable braille display, or text-to-speech voice.
 
-EPUB 3 also supports fixed-layout publications, where each page is predesigned to a fixed size. Fixed layout is most frequently used for children's picture books or heavily illustrated cookbooks.
+EPUB 3 also supports fixed-layout publications, either as pre-paginated pages designed to a fixed size (commonly used for children's picture books or heavily illustrated cookbooks) or as continuous vertical roll layouts (used for scrolling comics).
 
 Most ebooks use reflowable layouts so they remain easy to read on any device. This documentation focuses on reflowable publications.
 
 ## EPUB 3 and EPUB 2
 
-EPUB was first standardized by the [International Digital Publishing Forum (IDPF)](https://idpf.org/), which published the specification for the Open eBook Publication Structure in 1999, followed by EPUB 2 in 2007 and EPUB 3 in 2011. The IDPF merged into the W3C in 2017. The current [EPUB 3.3](https://www.w3.org/TR/epub-33/) recommendation, released in 2023, is backward-compatible with previous versions of EPUB 3 and thus supported by most publishing workflows and distributors.
+EPUB was first standardized by the [International Digital Publishing Forum (IDPF)](https://idpf.org/), which published the specification for the Open eBook Publication Structure in 1999, followed by EPUB 2 in 2007 and EPUB 3 in 2011. The IDPF merged into the W3C in 2017. EPUB 3.3 became a W3C Recommendation in 2023, and [EPUB 3.4](https://www.w3.org/TR/epub/) builds on it while remaining backward-compatible with previous versions of EPUB 3 and existing publishing workflows.
 
-Where EPUB 2 relied on XHTML 1.1, a limited subset of CSS 2, and standalone XML NCX (Navigation Control file for XML) navigation files, EPUB 3 adopts modern [web standards](/en-US/docs/Related/EPUB/Relationship_to_the_web), an HTML-based [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), embedded audio and video (including synchronized Media Overlays), global typography such as right-to-left and vertical writing modes, and rich [accessibility metadata](https://www.w3.org/TR/epub-a11y-11/).
+Where EPUB 2 relied on XHTML 1.1, a limited subset of CSS 2, and standalone XML NCX (Navigation Control file for XML) navigation files, EPUB 3 adopts modern [web standards](/en-US/docs/Related/EPUB/Relationship_to_the_web), an HTML-based [navigation document](/en-US/docs/Related/EPUB/Reference/Navigation), embedded audio and video (including synchronized Media Overlays), global typography such as right-to-left and vertical writing modes, and rich [accessibility metadata](https://www.w3.org/TR/epub-a11y/).
 
 ## App and retailer support
 
@@ -39,10 +39,10 @@ Because reading systems and retailer pipelines reject malformed EPUBs, completed
 
 ## Specifications
 
-- [EPUB 3.3](https://www.w3.org/TR/epub-33/)
-- [EPUB 3.3 Overview](https://www.w3.org/TR/epub-overview-33/)
-- [EPUB Reading Systems 3.3](https://www.w3.org/TR/epub-rs-33/)
-- [EPUB Accessibility 1.1](https://www.w3.org/TR/epub-a11y-11/)
+- [EPUB 3.4](https://www.w3.org/TR/epub/)
+- [EPUB 3 Overview](https://www.w3.org/TR/epub-overview/)
+- [EPUB Reading Systems 3.4](https://www.w3.org/TR/epub-rs/)
+- [EPUB Accessibility 1.2](https://www.w3.org/TR/epub-a11y/)
 
 ## See also
 

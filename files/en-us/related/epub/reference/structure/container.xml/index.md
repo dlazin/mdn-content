@@ -40,5 +40,5 @@ All standard elements in `container.xml` belong to the `urn:oasis:names:tc:opend
 
 ## Specifications
 
-- [EPUB 3.3: Container file (`container.xml`)](https://www.w3.org/TR/epub-33/#sec-container-metainf-container.xml)
-- [EPUB Reading Systems 3.3: Container file (`container.xml`)](https://www.w3.org/TR/epub-rs-33/#sec-container-metainf-container.xml)
+- [EPUB 3.4: Container file (`container.xml`)](https://www.w3.org/TR/epub/#sec-container-metainf-container.xml)
+- [EPUB Reading Systems 3.4: Container file (`container.xml`)](https://www.w3.org/TR/epub-rs/#sec-container-metainf-container.xml)

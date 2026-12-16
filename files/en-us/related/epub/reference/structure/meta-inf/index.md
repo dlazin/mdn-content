@@ -31,5 +31,5 @@ EPUB reserves six filenames in `META-INF`. Only `container.xml` is required; mos
 
 ## Specifications
 
-- [EPUB 3.3: `META-INF` directory](https://www.w3.org/TR/epub-33/#sec-container-metainf)
-- [EPUB Reading Systems 3.3: `META-INF` directory](https://www.w3.org/TR/epub-rs-33/#sec-container-metainf)
+- [EPUB 3.4: `META-INF` directory](https://www.w3.org/TR/epub/#sec-container-metainf)
+- [EPUB Reading Systems 3.4: `META-INF` directory](https://www.w3.org/TR/epub-rs/#sec-container-metainf)

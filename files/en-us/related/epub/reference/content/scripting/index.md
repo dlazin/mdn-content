@@ -54,10 +54,10 @@ Keep these security, offline, and XML constraints in mind when scripting EPUBs:
 
 ## Detecting reading system capabilities
 
-Supporting reading systems expose [`navigator.epubReadingSystem`](https://www.w3.org/TR/epub-rs-33/#app-epubReadingSystem) so scripts can call `hasFeature()` (for example, `navigator.epubReadingSystem.hasFeature("dom-manipulation")`) before modifying the page. Always check that `navigator.epubReadingSystem` is defined before calling it, because browsers and non-supporting readers leave it `undefined`.
+Supporting reading systems expose [`navigator.epubReadingSystem`](https://www.w3.org/TR/epub-rs/#app-epubReadingSystem) so scripts can call `hasFeature()` (for example, `navigator.epubReadingSystem.hasFeature("dom-manipulation")`) before modifying the page. Both the `feature` and optional `version` parameters are case-sensitive. Always check that `navigator.epubReadingSystem` is defined before calling it, because browsers and non-supporting readers leave it `undefined`.
 
 > [!NOTE]
-> The `name`, `version`, and `layoutStyle` properties on `navigator.epubReadingSystem` are deprecated in EPUB 3.3 due to fingerprinting concerns and inconsistent values across reading apps. Prefer `hasFeature()` checks instead.
+> The `name`, `version`, and `layoutStyle` properties on `navigator.epubReadingSystem` are deprecated in EPUB Reading Systems 3.4 due to fingerprinting concerns and inconsistent values across reading apps. Prefer `hasFeature()` checks instead.
 
 ## Examples
 
@@ -89,7 +89,7 @@ In this `text/quiz-widget.xhtml` example, readers can reveal the answer with nat
 
 ## Specifications
 
-- [EPUB 3.3: Scripting](https://www.w3.org/TR/epub-33/#sec-scripted-content)
-- [EPUB 3.3: Scripting contexts](https://www.w3.org/TR/epub-33/#sec-scripted-context)
-- [EPUB 3.3: Manifest `scripted` property](https://www.w3.org/TR/epub-33/#sec-scripted)
-- [EPUB Reading Systems 3.3: `epubReadingSystem` object](https://www.w3.org/TR/epub-rs-33/#app-epubReadingSystem)
+- [EPUB 3.4: Scripting](https://www.w3.org/TR/epub/#sec-scripted-content)
+- [EPUB 3.4: Scripting contexts](https://www.w3.org/TR/epub/#sec-scripted-context)
+- [EPUB 3.4: Manifest `scripted` property](https://www.w3.org/TR/epub/#sec-scripted)
+- [EPUB Reading Systems 3.4: `epubReadingSystem` object](https://www.w3.org/TR/epub-rs/#app-epubReadingSystem)

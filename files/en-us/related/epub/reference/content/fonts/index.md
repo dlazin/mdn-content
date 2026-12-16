@@ -17,7 +17,7 @@ EPUB 3 defines four font [core media types](/en-US/docs/Related/EPUB/Reference/C
 | WOFF2 (`.woff2`)  | `font/woff2`           | None                                                   | `"woff2"`            |
 | WOFF (`.woff`)    | `font/woff`            | `application/font-woff`                                | `"woff"`             |
 | OpenType (`.otf`) | `font/otf`             | `application/font-sfnt`, `application/vnd.ms-opentype` | `"opentype"`         |
-| TrueType (`.ttf`) | `font/ttf`             | `application/font-sfnt`                                | `"truetype"`         |
+| TrueType (`.ttf`) | `font/ttf`             | `application/font-sfnt`, `application/x-font-ttf`      | `"truetype"`         |
 
 WOFF2 (`font/woff2`) produces the smallest EPUB files thanks to built-in compression, while OpenType (`font/otf`) and TrueType (`font/ttf`) are also recognized by older e-readers. Other font formats are [exempt resources](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types#exempt_resources) because CSS `font-family` stacks fall back to a system font automatically.
 
@@ -76,10 +76,10 @@ Although EPUB 3 permits loading fonts from remote URLs when flagged with [`prope
 
 Because an EPUB is a ZIP archive, anyone can unzip it and extract unencrypted files. Before embedding a commercial font, confirm that its license covers ebook distribution—standard desktop and webfont licenses often do not.
 
-Some commercial foundries permit EPUB embedding only if the font file is obfuscated so it cannot be casually copied and installed elsewhere. Prefer open-licensed fonts, WOFF2 compression, or glyph subsetting whenever your license allows, because reading systems are not required to support font deobfuscation. For the SHA-1 obfuscation algorithm and how to declare obfuscated fonts in `META-INF/encryption.xml`, see [Font obfuscation in EPUB `encryption.xml`](/en-US/docs/Related/EPUB/Reference/Structure/encryption.xml#font_obfuscation).
+Some commercial foundries permit EPUB embedding only if the font file is obfuscated so it cannot be casually copied and installed elsewhere. EPUB 3.4 classifies font obfuscation as an outdated feature because it relies on SHA-1, which NIST advises phasing out by the end of 2030. Prefer open-licensed fonts, WOFF2 compression, or glyph subsetting whenever your license allows, as reading systems are not required to support font deobfuscation. For details on `META-INF/encryption.xml`, see [Font obfuscation in EPUB `encryption.xml`](/en-US/docs/Related/EPUB/Reference/Structure/encryption.xml#font_obfuscation).
 
 ## Specifications
 
-- [EPUB 3.3: Core media types — Fonts](https://www.w3.org/TR/epub-33/#cmt-grp-font)
-- [EPUB 3.3: Exempt resources — Fonts](https://www.w3.org/TR/epub-33/#exempt-fonts)
-- [EPUB 3.3: Resource locations](https://www.w3.org/TR/epub-33/#sec-resource-locations)
+- [EPUB 3.4: Core media types — Fonts](https://www.w3.org/TR/epub/#cmt-grp-font)
+- [EPUB 3.4: Exempt resources — Fonts](https://www.w3.org/TR/epub/#exempt-fonts)
+- [EPUB 3.4: Resource locations](https://www.w3.org/TR/epub/#sec-resource-locations)

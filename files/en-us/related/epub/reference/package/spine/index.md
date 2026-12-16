@@ -29,7 +29,7 @@ Because both list parts of the book in order, it is easy to confuse the spine wi
     - `rtl`: Right-to-left (used for Arabic, Hebrew, and vertically typeset Japanese or Chinese books).
     - `default`: Default when omitted; lets the reading system choose page progression automatically.
 - `toc`
-  - : Legacy EPUB 2 attribute referencing the manifest `id` of an NCX (Navigation Control file for XML) file (`application/x-dtbncx+xml`). Optional in EPUB 3 and used only for backward compatibility with older EPUB 2 devices.
+  - : Outdated EPUB 2 attribute referencing the manifest `id` of an NCX (Navigation Control file for XML) file (`application/x-dtbncx+xml`). Optional in EPUB 3 and used only for backward compatibility with older EPUB 2 devices.
 
 ## `<itemref>` element
 
@@ -50,7 +50,7 @@ Each `<itemref>` element accepts the following attributes:
     - `yes`: Part of the normal page-turning sequence.
     - `no`: Marks supplementary material—such as an answer key or standalone endnotes file—meant to be opened from a hyperlink rather than during sequential page turns. You must provide links (in content or navigation) to every `linear="no"` document, and placing `linear="no"` items at the end of the spine is recommended because some reading systems ignore `linear="no"` and include them in normal page turns.
 - `properties`
-  - : Optional. Space-separated spine property tokens. In reflowable books, `page-spread-left` and `page-spread-right` ask the reading system to start the document on the left-hand or right-hand side when rendering a two-page spread.
+  - : Optional. Space-separated spine property tokens controlling layout and spread placement for an item. Use `page-spread-left`, `page-spread-right`, or `rendition:page-spread-center` to position pre-paginated (fixed-layout) documents in synthetic two-page spreads, or `rendition:layout-pre-paginated` and `rendition:layout-reflowable` to override the publication's global layout on a specific item. In EPUB 3.4, spread placement properties apply only to pre-paginated documents, not reflowable chapters.
 - `id`
   - : Optional XML identifier for the `<itemref>` element.
 
@@ -77,16 +77,18 @@ This example sequences four XHTML content documents from the manifest while omit
 </spine>
 ```
 
-### Spine with page-spread hints and non-linear endnotes
+### Spine with page progression, a pre-paginated spread, and non-linear endnotes
 
-This example sets left-to-right page progression, requests right-hand spread placement for the title page and Chapter 1, and marks standalone endnotes as `linear="no"`:
+This example sets left-to-right page progression, overrides two full-bleed map pages to form a pre-paginated two-page spread inside a reflowable book, and marks standalone endnotes as `linear="no"`:
 
 ```xml
 <spine page-progression-direction="ltr">
   <itemref idref="cover-page" />
-  <itemref idref="title-page" properties="page-spread-right" />
+  <itemref idref="title-page" />
   <itemref idref="copyright" />
-  <itemref idref="ch1" properties="page-spread-right" />
+  <itemref idref="map-left" properties="rendition:layout-pre-paginated page-spread-left" />
+  <itemref idref="map-right" properties="rendition:layout-pre-paginated page-spread-right" />
+  <itemref idref="ch1" />
   <itemref idref="ch2" />
   <itemref idref="endnotes" linear="no" />
 </spine>
@@ -94,6 +96,6 @@ This example sets left-to-right page progression, requests right-hand spread pla
 
 ## Specifications
 
-- [EPUB 3.3: The `spine` element](https://www.w3.org/TR/epub-33/#sec-spine-elem)
-- [EPUB 3.3: The `itemref` element](https://www.w3.org/TR/epub-33/#sec-itemref-elem)
-- [EPUB 3.3: Spine properties vocabulary](https://www.w3.org/TR/epub-33/#app-itemref-properties-vocab)
+- [EPUB 3.4: The `spine` element](https://www.w3.org/TR/epub/#sec-spine-elem)
+- [EPUB 3.4: The `itemref` element](https://www.w3.org/TR/epub/#sec-itemref-elem)
+- [EPUB 3.4: Spine properties vocabulary](https://www.w3.org/TR/epub/#app-itemref-properties-vocab)

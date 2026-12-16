@@ -40,7 +40,7 @@ Because a reading system may disable CSS or render text non-visually (such as te
 
 ## Legacy `-epub-` prefixed properties
 
-Before CSS Writing Modes, CSS Text Level 3, and CSS Text Decoration Level 3 matured on the web, earlier versions of EPUB 3 defined `-epub-` prefixed equivalents for international typography. EPUB 3.3 keeps several of these for backward compatibility, including `-epub-writing-mode`, `-epub-text-combine-horizontal`, `-epub-hyphens`, `-epub-line-break`, `-epub-word-break`, `-epub-text-align-last`, `-epub-text-emphasis-style`, `-epub-text-emphasis-color`, `-epub-text-emphasis-position`, and `-epub-text-underline-position`.
+Before CSS Writing Modes, CSS Text Level 3, and CSS Text Decoration Level 3 matured on the web, earlier versions of EPUB 3 defined `-epub-` prefixed equivalents for international typography. EPUB 3.4 classifies these prefixed properties as outdated features retained only for backward compatibility (and formally deprecates `-epub-text-combine`), including `-epub-writing-mode`, `-epub-text-combine-horizontal`, `-epub-hyphens`, `-epub-line-break`, `-epub-word-break`, `-epub-text-align-last`, `-epub-text-emphasis-style`, `-epub-text-emphasis-color`, `-epub-text-emphasis-position`, and `-epub-text-underline-position`.
 
 In new EPUBs, use standard unprefixed CSS properties (`writing-mode`, `text-combine-upright`, `hyphens`, `line-break`, `word-break`, `text-align-last`, `text-emphasis`, and `text-underline-position`). Future major versions of EPUB plan to drop `-epub-` prefixes.
 
@@ -115,9 +115,9 @@ Declare the stylesheet in the [manifest](/en-US/docs/Related/EPUB/Reference/Pack
 
 ## Specifications
 
-- [EPUB 3.3: Cascading Style Sheets (CSS)](https://www.w3.org/TR/epub-33/#sec-css)
-- [EPUB 3.3: CSS requirements](https://www.w3.org/TR/epub-33/#sec-css-req)
-- [EPUB 3.3: Prefixed CSS properties](https://www.w3.org/TR/epub-33/#css-prefixes)
+- [EPUB 3.4: Cascading Style Sheets (CSS)](https://www.w3.org/TR/epub/#sec-css)
+- [EPUB 3.4: CSS requirements](https://www.w3.org/TR/epub/#sec-css-req)
+- [EPUB 3.4: Prefixed CSS properties](https://www.w3.org/TR/epub/#css-prefixes)
 
 ## See also
 

@@ -56,5 +56,5 @@ The following pages document each part of an EPUB container:
 
 ## Specifications
 
-- [EPUB 3.3: Open Container Format (OCF)](https://www.w3.org/TR/epub-33/#sec-ocf)
-- [EPUB 3.3: File and directory structure](https://www.w3.org/TR/epub-33/#sec-container-file-and-dir-structure)
+- [EPUB 3.4: Open Container Format (OCF)](https://www.w3.org/TR/epub/#sec-ocf)
+- [EPUB 3.4: File and directory structure](https://www.w3.org/TR/epub/#sec-container-file-and-dir-structure)

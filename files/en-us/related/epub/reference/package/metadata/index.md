@@ -40,7 +40,7 @@ Every metadata section must include `<dc:identifier>`, `<dc:title>`, `<dc:langua
     <dc:title>Moby-Dick; or, The Whale</dc:title>
     ```
 
-    Reading systems treat the first `<dc:title>` in document order as the main title. Although the specification allows multiple `<dc:title>` elements (for example, refined with `title-type`), EPUB 3.3 recommends putting the full title in a single `<dc:title>` element because many reading systems ignore additional `<dc:title>` elements.
+    Reading systems treat the first `<dc:title>` in document order as the main title. Although the specification allows multiple `<dc:title>` elements (for example, refined with `title-type`), EPUB 3.4 recommends putting the full title in a single `<dc:title>` element because many reading systems ignore additional `<dc:title>` elements.
 
 - [`<dc:language>`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/)
   - : The language of the book's content, written as a [BCP 47](https://www.rfc-editor.org/info/bcp47) language tag (such as `en`, `en-US`, `fr`, or `ja`). At least one `<dc:language>` is required. Reading systems use it to select default fonts, hyphenation rules, and text-to-speech voices.
@@ -87,7 +87,7 @@ Package metadata can also include any of the other 12 elements from the Dublin C
     ```
 
 - [`<dc:date>`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/date/)
-  - : The publication date of the EPUB (at most one `<dc:date>` is allowed). Format it as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string such as `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`. Use `<meta property="dcterms:modified">`, not `<dc:date>`, for the file's last-modified timestamp.
+  - : The publication date of the EPUB (at most one `<dc:date>` is allowed). Formatting it as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string such as `YYYY-MM-DD`, `YYYY-MM`, or `YYYY` is recommended best practice. Use `<meta property="dcterms:modified">`, not `<dc:date>`, for the file's last-modified timestamp.
 
     ```xml
     <dc:date>1851-10-18</dc:date>
@@ -147,7 +147,7 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
 
 - `<meta>`
   - : Defines a metadata property for the whole book or refines another element:
-    - `property`: Required. The property name, either from the default [EPUB meta properties vocabulary](https://www.w3.org/TR/epub-33/#app-vocabs) (such as `file-as`, `role`, `belongs-to-collection`, or `pageBreakSource`) or with a vocabulary prefix (such as `dcterms:modified`, `rendition:layout`, or `schema:accessibilitySummary`).
+    - `property`: Required. The property name, either from the default [EPUB meta properties vocabulary](https://www.w3.org/TR/epub/#app-vocabs) (such as `file-as`, `role`, `belongs-to-collection`, or `pageBreakSource`) or with a vocabulary prefix (such as `dcterms:modified`, `rendition:layout`, or `schema:accessibilitySummary`).
     - `refines`: Optional. A fragment identifier (such as `#creator-1`) pointing to the `id` of another metadata element or manifest item that this `<meta>` describes.
     - `scheme`: Optional. The prefixed vocabulary or code list used for the element's value (such as `marc:relators` or `onix:codelist5`).
 
@@ -160,7 +160,7 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
 - `<link>`
   - : Links an external or in-archive metadata resource (such as an ONIX, MARC, or JSON-LD record, or a spoken title audio clip) to the book:
     - `href`: Required. The URL or path (relative to the package file) of the linked resource.
-    - `rel`: Required. Space-separated relationship tokens (such as `record`, `alternate`, `voicing`, or `xml-signature`).
+    - `rel`: Required. Space-separated relationship tokens (such as `record`, `alternate`, or `voicing`).
     - `media-type`: Required when linking to a file inside the EPUB archive; optional for external URLs.
     - `hreflang`: Optional [BCP 47](https://www.rfc-editor.org/info/bcp47) language tag for the linked resource.
     - `refines`: Optional fragment identifier (`#id`) when the link describes a specific element (required for `rel="voicing"`, and not allowed with `rel="record"`).
@@ -170,7 +170,7 @@ In addition to Dublin Core elements, package metadata supports `<meta>` and `<li
     <link rel="record" href="meta/onix.xml" media-type="application/xml" properties="onix" />
     ```
 
-    EPUB 3.3 deprecates the legacy `rel="onix-record"` keyword in favor of `rel="record"` with `properties="onix"`. If you integrate with older distributor pipelines that check specifically for `onix-record`, you can include both tokens (`rel="record onix-record"`), though `onix-record` may trigger a deprecation warning during validation.
+    EPUB 3.4 deprecates the legacy `rel="onix-record"` keyword in favor of `rel="record"` with `properties="onix"`. If you integrate with older distributor pipelines that check specifically for `onix-record`, you can include both tokens (`rel="record onix-record"`), though `onix-record` may trigger a deprecation warning during validation.
 
     Standalone metadata files referenced by `<link>` inside the archive must be stored outside `META-INF` and must not be listed in the [manifest](/en-US/docs/Related/EPUB/Reference/Package/Manifest).
 
@@ -254,6 +254,7 @@ This example adds refined creator roles, a BISAC subject code, and Schema.org ac
 
     <meta property="schema:accessMode">textual</meta>
     <meta property="schema:accessMode">visual</meta>
+    <meta property="schema:accessModeSufficient">textual</meta>
     <meta property="schema:accessibilityFeature">alternativeText</meta>
     <meta property="schema:accessibilitySummary">
       This publication includes structural navigation and image descriptions.
@@ -267,11 +268,11 @@ This example adds refined creator roles, a BISAC subject code, and Schema.org ac
 
 ## Specifications
 
-- [EPUB 3.3: The `metadata` element](https://www.w3.org/TR/epub-33/#sec-metadata-elem)
-- [EPUB 3.3: The `dc:identifier` element](https://www.w3.org/TR/epub-33/#sec-opf-dcidentifier)
-- [EPUB 3.3: The `dc:title` element](https://www.w3.org/TR/epub-33/#sec-opf-dctitle)
-- [EPUB 3.3: The `dc:language` element](https://www.w3.org/TR/epub-33/#sec-opf-dclanguage)
-- [EPUB 3.3: DCMES optional elements](https://www.w3.org/TR/epub-33/#sec-opf-dcmes-optional-def)
-- [EPUB 3.3: The `meta` element](https://www.w3.org/TR/epub-33/#sec-meta-elem)
-- [EPUB 3.3: The `link` element](https://www.w3.org/TR/epub-33/#sec-link-elem)
-- [EPUB Accessibility 1.1](https://www.w3.org/TR/epub-a11y-11/)
+- [EPUB 3.4: The `metadata` element](https://www.w3.org/TR/epub/#sec-metadata-elem)
+- [EPUB 3.4: The `dc:identifier` element](https://www.w3.org/TR/epub/#sec-opf-dcidentifier)
+- [EPUB 3.4: The `dc:title` element](https://www.w3.org/TR/epub/#sec-opf-dctitle)
+- [EPUB 3.4: The `dc:language` element](https://www.w3.org/TR/epub/#sec-opf-dclanguage)
+- [EPUB 3.4: DCMES optional elements](https://www.w3.org/TR/epub/#sec-opf-dcmes-optional-def)
+- [EPUB 3.4: The `meta` element](https://www.w3.org/TR/epub/#sec-meta-elem)
+- [EPUB 3.4: The `link` element](https://www.w3.org/TR/epub/#sec-link-elem)
+- [EPUB Accessibility 1.2](https://www.w3.org/TR/epub-a11y/)

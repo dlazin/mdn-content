@@ -30,12 +30,13 @@ EPUB (Electronic Publication) is the W3C open standard file format for digital b
 
 ## Specifications
 
-- [EPUB 3.3](https://www.w3.org/TR/epub-33/)
-- [EPUB Reading Systems 3.3](https://www.w3.org/TR/epub-rs-33/)
-- [EPUB Accessibility 1.1](https://www.w3.org/TR/epub-a11y-11/)
+- [EPUB 3.4](https://www.w3.org/TR/epub/)
+- [EPUB Reading Systems 3.4](https://www.w3.org/TR/epub-rs/)
+- [EPUB Accessibility 1.2](https://www.w3.org/TR/epub-a11y/)
 
 ## See also
 
-- [EPUB 3 overview](https://www.w3.org/TR/epub-overview-33/) on w3.org: W3C Working Group Note introducing EPUB 3
+- [EPUB 3](https://www.w3.org/publishing/epub3/) on w3.org: W3C EPUB 3 specification hub
+- [EPUB 3 overview](https://www.w3.org/TR/epub-overview/) on w3.org: W3C Group Note introducing EPUB 3
 - [DAISY accessible publishing knowledge base](https://kb.daisy.org/publishing/docs/) on kb.daisy.org
 - [EPUBCheck](https://www.w3.org/publishing/epubcheck/) on w3.org: W3C conformance checker for EPUBs

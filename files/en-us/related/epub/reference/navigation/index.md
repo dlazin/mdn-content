@@ -96,7 +96,7 @@ Outside `<nav epub:type="...">` elements, the navigation document can contain an
 - Each `<li>` inside `<ol>` must start with either an [`<a>`](/en-US/docs/Web/HTML/Reference/Elements/a) link (optionally followed by one nested `<ol>`) or an unlinked [`<span>`](/en-US/docs/Web/HTML/Reference/Elements/span) group heading (which must be followed by one nested `<ol>`).
 - Every `<a>` and `<span>` must produce a non-empty text label. Because reading apps strip HTML styling, images, and MathML when building native menus, make sure every entry reads clearly as plain text (and include `alt` text on any images inside `<a>`).
 - Links inside the table of contents, landmarks, and page list must point to content documents in the EPUB archive that are also listed in the [spine](/en-US/docs/Related/EPUB/Reference/Package/Spine). Only custom navigation lists may link to external URLs.
-- List items inside EPUB `<nav>` elements default to `list-style: none`, so `<ol>` entries do not display automatic numbers (`1.`, `2.`, `3.`) unless you add custom CSS.
+- Reading systems suppress list numbering (equivalent to `list-style: none`) when presenting `<nav>` elements in their built-in navigation menus, but not when rendering the navigation document inside the spine. If you include the navigation document in the spine and do not want numbered `<ol>` entries, apply `list-style: none;` in CSS.
 
 ## Including the navigation document in the reading order
 
@@ -112,8 +112,8 @@ The EPUB 3 navigation document replaces both EPUB 2 navigation structures: the s
 
 ## Specifications
 
-- [EPUB 3.3: EPUB navigation document](https://www.w3.org/TR/epub-33/#sec-nav)
-- [EPUB 3.3: Navigation document requirements](https://www.w3.org/TR/epub-33/#sec-nav-content-req)
-- [EPUB 3.3: The `nav` element: restrictions](https://www.w3.org/TR/epub-33/#sec-nav-def-model)
-- [EPUB 3.3: The `nav` element: types](https://www.w3.org/TR/epub-33/#sec-nav-def-types)
-- [EPUB 3.3: Using in the spine](https://www.w3.org/TR/epub-33/#sec-nav-doc-use-spine)
+- [EPUB 3.4: EPUB navigation document](https://www.w3.org/TR/epub/#sec-nav)
+- [EPUB 3.4: Navigation document requirements](https://www.w3.org/TR/epub/#sec-nav-content-req)
+- [EPUB 3.4: The `nav` element: restrictions](https://www.w3.org/TR/epub/#sec-nav-def-model)
+- [EPUB 3.4: The `nav` element: types](https://www.w3.org/TR/epub/#sec-nav-def-types)
+- [EPUB 3.4: Using in the spine](https://www.w3.org/TR/epub/#sec-nav-doc-use-spine)

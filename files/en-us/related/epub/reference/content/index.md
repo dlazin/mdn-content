@@ -44,8 +44,8 @@ The following pages cover each content format and authoring feature in EPUB 3:
 
 ## Specifications
 
-- [EPUB 3.3: Publication resources](https://www.w3.org/TR/epub-33/#sec-publication-resources)
-- [EPUB 3.3: EPUB content documents](https://www.w3.org/TR/epub-33/#sec-contentdocs)
+- [EPUB 3.4: Publication resources](https://www.w3.org/TR/epub/#sec-publication-resources)
+- [EPUB 3.4: EPUB content documents](https://www.w3.org/TR/epub/#sec-contentdocs)
 
 ## See also
 

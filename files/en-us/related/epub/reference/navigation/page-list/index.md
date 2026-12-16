@@ -30,11 +30,11 @@ The page list follows the [EPUB `<nav>` content rules](/en-US/docs/Related/EPUB/
 
 - Keep `<ol>` as a single flat list of `<li>` elements without nested `<ol>` sublists or `<span>` group headings.
 - Set each `<a>` link's text to the bare page number or label (such as `iv`, `1`, `24`, or `A-1` rather than `Page 24`) so reading apps can match it against "Go to page" input.
-- Add [`hidden=""`](/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) to the `<nav>` element when the navigation document is [included in the spine](/en-US/docs/Related/EPUB/Reference/Navigation#including_the_navigation_document_in_the_reading_order) so hundreds of page links do not clutter the visible Contents page. If you do render the page list visibly without `hidden=""`, add [`role="doc-pagelist"`](https://www.w3.org/TR/dpub-aria-1.1/#doc-pagelist) and label `<nav>` with `aria-labelledby` or `aria-label`.
+- Add [`hidden=""`](/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) to the `<nav>` element when the navigation document is [included in the spine](/en-US/docs/Related/EPUB/Reference/Navigation#including_the_navigation_document_in_the_reading_order) so hundreds of page links do not clutter the visible Contents page. If you do render the page list visibly without `hidden=""`, add [`role="doc-pagelist"`](https://www.w3.org/TR/dpub-aria/#doc-pagelist) and label `<nav>` with `aria-labelledby` or `aria-label`.
 
 ## Marking page breaks in content documents
 
-Each link in the page list points to an anchor inside an [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) chapter where the new page begins. Mark each boundary using `id`, `epub:type="pagebreak"`, and [`role="doc-pagebreak"`](https://www.w3.org/TR/dpub-aria-1.1/#doc-pagebreak):
+Each link in the page list points to an anchor inside an [XHTML](/en-US/docs/Related/EPUB/Reference/Content/XHTML) chapter where the new page begins. Mark each boundary using `id`, `epub:type="pagebreak"`, and [`role="doc-pagebreak"`](https://www.w3.org/TR/dpub-aria/#doc-pagebreak):
 
 ```xml
 <!-- Page break at the start of a chapter or between blocks -->
@@ -51,14 +51,14 @@ Each link in the page list points to an anchor inside an [XHTML](/en-US/docs/Rel
 
 Using an empty `<span>` (inside inline text) or `<div>` (between blocks) with `aria-label` keeps page numbers invisible in reflowed prose while giving reading apps and screen readers the exact location and spoken number of each break. Keep `aria-label` to the page number itself (`aria-label="2"`) so screen readers do not announce "page page 2".
 
-When your EPUB includes static page breaks, [EPUB Accessibility 1.1](https://www.w3.org/TR/epub-a11y-11/#sec-page-nav) requires identifying their source in the [package metadata](/en-US/docs/Related/EPUB/Reference/Package/Metadata) with `<meta property="pageBreakSource">` (using `none` if the page breaks were created for a digital-only edition with no print counterpart):
+When your EPUB includes static page breaks, [EPUB Accessibility 1.2](https://www.w3.org/TR/epub-a11y/#sec-page-nav) requires identifying their source in the [package metadata](/en-US/docs/Related/EPUB/Reference/Package/Metadata) with `<meta property="pageBreakSource">` (defined in EPUB 3.4; use `none` if the page breaks were created for a digital-only edition with no print counterpart):
 
 ```xml
 <meta property="pageBreakSource">urn:isbn:9780142437247</meta>
 <meta property="schema:accessibilityFeature">pageNavigation</meta>
 ```
 
-For backward compatibility with older reading systems and accessibility audit tools that do not recognize `pageBreakSource`, you can also include the legacy `<dc:source>` and `source-of` pattern alongside `pageBreakSource` when the page breaks come from a print edition:
+EPUB 3.4 classifies the legacy `source-of` property as an outdated feature, but for backward compatibility with older reading systems and accessibility audit tools that do not recognize `pageBreakSource`, you can still include `<dc:source>` and `source-of` alongside `pageBreakSource` when the page breaks come from a print edition:
 
 ```xml
 <dc:source id="src-id">urn:isbn:9780142437247</dc:source>
@@ -67,10 +67,10 @@ For backward compatibility with older reading systems and accessibility audit to
 
 ## Specifications
 
-- [EPUB 3.3: The `page-list nav` element](https://www.w3.org/TR/epub-33/#sec-nav-pagelist)
-- [EPUB 3.3: The `nav` element: restrictions](https://www.w3.org/TR/epub-33/#sec-nav-def-model)
-- [EPUB Accessibility 1.1: Page navigation](https://www.w3.org/TR/epub-a11y-11/#sec-page-nav)
-- [Digital Publishing WAI-ARIA Module 1.1: `doc-pagelist`](https://www.w3.org/TR/dpub-aria-1.1/#doc-pagelist)
+- [EPUB 3.4: The `page-list nav` element](https://www.w3.org/TR/epub/#sec-nav-pagelist)
+- [EPUB 3.4: The `nav` element: restrictions](https://www.w3.org/TR/epub/#sec-nav-def-model)
+- [EPUB Accessibility 1.2: Page navigation](https://www.w3.org/TR/epub-a11y/#sec-page-nav)
+- [Digital Publishing WAI-ARIA Module 1.1: `doc-pagelist`](https://www.w3.org/TR/dpub-aria/#doc-pagelist)
 
 ## See also
 

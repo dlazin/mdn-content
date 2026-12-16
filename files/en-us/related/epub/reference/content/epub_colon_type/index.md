@@ -29,7 +29,7 @@ For example, the following markup pairs a footnote reference with its `<aside>` 
 </html>
 ```
 
-Although the [EPUB 3 Structural Semantics Vocabulary](https://www.w3.org/TR/epub-ssv-11/) defines dozens of terms (for chapters, prologues, dedications, epigraphs, glossaries, and more), reading systems ignore most `epub:type` values in ordinary chapters. In practice, `epub:type` triggers reading-system behavior in only a few places: pop-up notes, [navigation documents](/en-US/docs/Related/EPUB/Reference/Navigation) ([table of contents](/en-US/docs/Related/EPUB/Reference/Navigation/TOC), [landmarks](/en-US/docs/Related/EPUB/Reference/Navigation/Landmarks), and [page lists](/en-US/docs/Related/EPUB/Reference/Navigation/Page-list)), static page breaks, and Media Overlays.
+Although the [EPUB 3 Structural Semantics Vocabulary](https://www.w3.org/TR/epub-ssv/) defines dozens of terms (for chapters, prologues, dedications, epigraphs, glossaries, and more), reading systems ignore most `epub:type` values in ordinary chapters. In practice, `epub:type` triggers reading-system behavior in only a few places: pop-up notes, [navigation documents](/en-US/docs/Related/EPUB/Reference/Navigation) ([table of contents](/en-US/docs/Related/EPUB/Reference/Navigation/TOC), [landmarks](/en-US/docs/Related/EPUB/Reference/Navigation/Landmarks), and [page lists](/en-US/docs/Related/EPUB/Reference/Navigation/Page-list)), static page breaks, and Media Overlays.
 
 ## Syntax and namespace rules
 
@@ -37,7 +37,7 @@ When adding `epub:type` to a document, follow these namespace and placement rule
 
 - Declare `xmlns:epub="http://www.idpf.org/2007/ops"` on the element or an ancestor (usually `<html>` or `<svg>`). Using `epub:type` without declaring `xmlns:epub` causes a fatal XML parsing error.
 - In XHTML documents, `epub:type` is allowed on `<body>` and any element inside `<body>`, never on `<head>` or elements inside `<head>`. In SVG, place it only on renderable elements. In SMIL (Synchronized Multimedia Integration Language) Media Overlays, it is allowed on `<body>`, `<seq>`, and `<par>`.
-- Separate multiple terms with spaces (for example, `epub:type="bodymatter chapter"`). Unprefixed terms come from the [EPUB 3 Structural Semantics Vocabulary](https://www.w3.org/TR/epub-ssv-11/).
+- Separate multiple terms with spaces (for example, `epub:type="bodymatter chapter"`). Unprefixed terms come from the [EPUB 3 Structural Semantics Vocabulary](https://www.w3.org/TR/epub-ssv/).
 - `epub:type` does not change native HTML behavior: adding `epub:type="noteref"` to a `<span>` does not make it a clickable link.
 - Custom vocabularies can be declared on the root element with `epub:prefix` (for example, `epub:prefix="z3998: https://www.daisy.org/z3998/2012/vocab/structure/"` for `epub:type="z3998:poem"`), though almost all ebooks need only unprefixed default terms. Reading systems ignore unrecognized terms.
 
@@ -74,7 +74,7 @@ Most other vocabulary terms—such as `prologue`, `epilogue`, `dedication`, `epi
 `epub:type` and ARIA [`role`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles) attributes serve different consumers:
 
 - `epub:type` drives EPUB reading system features (such as pop-up footnotes and built-in navigation menus).
-- `role`—specifically roles from the [Digital Publishing WAI-ARIA Module (DPUB-ARIA)](https://www.w3.org/TR/dpub-aria-1.1/)—exposes structural semantics to screen readers.
+- `role`—specifically roles from the [Digital Publishing WAI-ARIA Module (DPUB-ARIA)](https://www.w3.org/TR/dpub-aria/)—exposes structural semantics to screen readers.
 
 On visible elements that benefit both reading systems and assistive technologies, include both attributes:
 
@@ -137,8 +137,8 @@ This complete XHTML chapter pairs `epub:type` semantics with corresponding DPUB-
 
 ## Specifications
 
-- [EPUB 3.3: The `epub:type` attribute](https://www.w3.org/TR/epub-33/#sec-epub-type-attribute)
-- [EPUB 3.3: Structural semantics in XHTML](https://www.w3.org/TR/epub-33/#sec-xhtml-structural-semantics)
-- [EPUB 3.3: Vocabulary association mechanisms (`epub:prefix`)](https://www.w3.org/TR/epub-33/#sec-vocab-assoc)
-- [EPUB 3 Structural Semantics Vocabulary 1.1](https://www.w3.org/TR/epub-ssv-11/)
-- [Digital Publishing WAI-ARIA Module 1.1](https://www.w3.org/TR/dpub-aria-1.1/)
+- [EPUB 3.4: The `epub:type` attribute](https://www.w3.org/TR/epub/#sec-epub-type-attribute)
+- [EPUB 3.4: Structural semantics in XHTML](https://www.w3.org/TR/epub/#sec-xhtml-structural-semantics)
+- [EPUB 3.4: Vocabulary association mechanisms (`epub:prefix`)](https://www.w3.org/TR/epub/#sec-vocab-assoc)
+- [EPUB 3 Structural Semantics Vocabulary 1.1](https://www.w3.org/TR/epub-ssv/)
+- [Digital Publishing WAI-ARIA Module 1.1](https://www.w3.org/TR/dpub-aria/)

@@ -58,9 +58,9 @@ Follow three rules when including `<math>` elements:
 
 ## EPUB extensions and discouraged HTML elements
 
-XHTML content documents support standard HTML along with [`epub:type`](/en-US/docs/Related/EPUB/Reference/Content/epub:type) (allowed on `<body>` and its descendants, not inside `<head>`), `epub:prefix`, and RDFa attributes. Two early EPUB 3 elements—`<epub:switch>` and `<epub:trigger>`—are deprecated and should not be used.
+XHTML content documents support standard HTML along with [`epub:type`](/en-US/docs/Related/EPUB/Reference/Content/epub:type) (allowed on `<body>` and its descendants, not inside `<head>`), `epub:prefix`, RDFa attributes, and HTML-syntax Internationalization Tag Set (ITS 2.0) attributes (`its-*`, without XML namespaces) for localization. Two early EPUB 3 elements—`<epub:switch>` and `<epub:trigger>`—are deprecated and should not be used.
 
-EPUB 3.3 also discourages three HTML elements:
+EPUB 3.4 also discourages three HTML elements:
 
 - `<base>`, because changing the document base URL can break internal relative links or cause reading systems to treat internal paths as remote resources.
 - `<rp>`, because EPUB 3 reading systems support `<ruby>` annotations natively without fallback parentheses.
@@ -99,7 +99,7 @@ This complete XHTML chapter declares the XHTML and EPUB namespaces, links a styl
 
 ## Specifications
 
-- [EPUB 3.3: XHTML content documents](https://www.w3.org/TR/epub-33/#sec-xhtml)
-- [EPUB 3.3: HTML extensions](https://www.w3.org/TR/epub-33/#sec-xhtml-extensions)
-- [EPUB 3.3: HTML deviations and constraints](https://www.w3.org/TR/epub-33/#sec-xhtml-deviations)
-- [EPUB 3.3: Embedded MathML](https://www.w3.org/TR/epub-33/#sec-xhtml-mathml)
+- [EPUB 3.4: XHTML content documents](https://www.w3.org/TR/epub/#sec-xhtml)
+- [EPUB 3.4: HTML extensions](https://www.w3.org/TR/epub/#sec-xhtml-extensions)
+- [EPUB 3.4: HTML deviations and constraints](https://www.w3.org/TR/epub/#sec-xhtml-deviations)
+- [EPUB 3.4: Embedded MathML](https://www.w3.org/TR/epub/#sec-xhtml-mathml)

@@ -46,13 +46,13 @@ Every package file has a root `<package>` element in the `http://www.idpf.org/20
 - `xmlns`
   - : Required. Must be `http://www.idpf.org/2007/opf`.
 - `version`
-  - : Required. Must be `3.0` for all EPUB 3 books, including EPUB 3.2 and EPUB 3.3 (never `3.2` or `3.3`).
+  - : Required. Must be `3.0` for all EPUB 3 books, including EPUB 3.2, EPUB 3.3, and EPUB 3.4 (never `3.2`, `3.3`, or `3.4`).
 - `unique-identifier`
   - : Required. Matches the `id` attribute of the primary [`<dc:identifier>`](/en-US/docs/Related/EPUB/Reference/Package/Metadata) element inside the metadata. This attribute holds the XML `id` (such as `pub-id`), not the ISBN or UUID string itself.
 - `xml:lang`
   - : Optional. A [BCP 47](https://www.rfc-editor.org/info/bcp47) language tag (such as `en`, `fr`, or `ja`) for text strings inside the package file itself, such as `<dc:title>` and `<dc:description>`. This is separate from [`<dc:language>`](/en-US/docs/Related/EPUB/Reference/Package/Metadata), which is required in the metadata to declare the language of the book's content.
 - `dir`
-  - : Optional. Base text direction (`ltr`, `rtl`, or `auto`; defaults to `auto`) for metadata strings in the package file. Note that EPUB 3.3 marks `dir` in the package file as under-implemented because many reading systems do not apply it in library views.
+  - : Optional. Base text direction (`ltr`, `rtl`, or `auto`; defaults to `auto`) for metadata strings in the package file. Note that EPUB 3.4 marks `dir` in the package file as under-implemented because many reading systems do not apply it in library views.
 - `prefix`
   - : Optional. Declares custom vocabulary prefixes for `property`, `properties`, and `rel` attributes as space-separated `prefix: url` pairs:
 
@@ -65,7 +65,7 @@ Every package file has a root `<package>` element in the `http://www.idpf.org/20
     </package>
     ```
 
-    EPUB 3 reserves `a11y:`, `dcterms:`, `marc:`, `media:`, `onix:`, `rendition:`, `schema:`, and `xsd:` automatically in package files, so you do not have to declare them in `prefix` (and should not override their URLs). However, EPUB 3.3 cautions that older validators and tools may reject undeclared prefixes—especially newer ones like `a11y:`—so declaring them explicitly in `prefix` improves compatibility.
+    EPUB 3.4 reserves `a11y:`, `dcterms:`, `marc:`, `media:`, `onix:`, `rendition:`, and `schema:` automatically in package files, so you do not have to declare them in `prefix` (and should not override their URLs); the legacy `xsd:` prefix is deprecated in EPUB 3.4. However, EPUB 3.4 cautions that older validators and tools may reject undeclared prefixes—especially newer ones like `a11y:`—so declaring them explicitly in `prefix` improves compatibility.
 - `id`
   - : Optional XML identifier for the `<package>` element.
 
@@ -76,13 +76,13 @@ Child elements of `<package>` must appear in the following order. Placing `<spin
 1. [`<metadata>`](/en-US/docs/Related/EPUB/Reference/Package/Metadata): Required (once). Contains Dublin Core metadata (`<dc:identifier>`, `<dc:title>`, `<dc:language>`, `<dc:creator>`, and others), `<meta>` properties, and `<link>` records.
 2. [`<manifest>`](/en-US/docs/Related/EPUB/Reference/Package/Manifest): Required (once). Lists every publication resource using `<item>` elements with `id`, `href`, `media-type`, and optional `properties` (such as `nav` and `cover-image`).
 3. [`<spine>`](/en-US/docs/Related/EPUB/Reference/Package/Spine): Required (once). Lists `<itemref>` elements pointing to manifest item IDs in the book's default reading order.
-4. `<guide>`: Optional (at most once, legacy). An EPUB 2 list of structural `<reference>` links, replaced in EPUB 3 by [landmarks](/en-US/docs/Related/EPUB/Reference/Navigation/Landmarks). EPUB 3 reading systems ignore `<guide>`.
-5. `<bindings>`: Optional (at most once, deprecated). An obsolete EPUB 3.0 element for scripted media handlers. Do not use it in new books.
-6. `<collection>`: Optional (zero or more). Groups related resources into subcollections such as multi-file indexes or previews. Reading system support is minimal.
+4. `<guide>`: Optional (at most once, outdated). An EPUB 2 list of structural `<reference>` links, replaced in EPUB 3 by [landmarks](/en-US/docs/Related/EPUB/Reference/Navigation/Landmarks). EPUB 3 reading systems ignore `<guide>`.
+5. `<bindings>`: Optional (at most once, deprecated). A deprecated EPUB 3.0 element for scripted media handlers. Do not use it in new books.
+6. `<collection>`: Optional (zero or more, outdated). Groups related resources into subcollections such as multi-file indexes or previews. EPUB 3.4 classifies `<collection>` as an outdated feature due to minimal reading-system adoption and advises against using it in new books.
 
 ## Specifications
 
-- [EPUB 3.3: Package document](https://www.w3.org/TR/epub-33/#sec-package-doc)
-- [EPUB 3.3: The `package` element](https://www.w3.org/TR/epub-33/#sec-package-elem)
-- [EPUB 3.3: Shared attributes](https://www.w3.org/TR/epub-33/#sec-shared-attrs)
-- [EPUB 3.3: Package vocabulary association](https://www.w3.org/TR/epub-33/#sec-vocab-assoc)
+- [EPUB 3.4: Package document](https://www.w3.org/TR/epub/#sec-package-doc)
+- [EPUB 3.4: The `package` element](https://www.w3.org/TR/epub/#sec-package-elem)
+- [EPUB 3.4: Shared attributes](https://www.w3.org/TR/epub/#sec-shared-attrs)
+- [EPUB 3.4: Package vocabulary association](https://www.w3.org/TR/epub/#sec-vocab-assoc)

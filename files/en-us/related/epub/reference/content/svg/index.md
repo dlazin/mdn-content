@@ -103,6 +103,6 @@ This example uses `xlink:href` (with `xmlns:xlink="http://www.w3.org/1999/xlink"
 
 ## Specifications
 
-- [EPUB 3.3: SVG content documents](https://www.w3.org/TR/epub-33/#sec-svg)
-- [EPUB 3.3: Embedded SVG in XHTML](https://www.w3.org/TR/epub-33/#sec-xhtml-svg)
-- [EPUB 3.3: Restrictions on SVG](https://www.w3.org/TR/epub-33/#sec-svg-restrictions)
+- [EPUB 3.4: SVG content documents](https://www.w3.org/TR/epub/#sec-svg)
+- [EPUB 3.4: Embedded SVG in XHTML](https://www.w3.org/TR/epub/#sec-xhtml-svg)
+- [EPUB 3.4: Restrictions on SVG](https://www.w3.org/TR/epub/#sec-svg-restrictions)

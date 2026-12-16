@@ -34,7 +34,7 @@ For command-line `zip` instructions that add `mimetype` with these flags, see [I
 
 ## Specifications
 
-- [EPUB 3.3: OCF ZIP container media type identification](https://www.w3.org/TR/epub-33/#sec-zip-container-mime)
+- [EPUB 3.4: OCF ZIP container media type identification](https://www.w3.org/TR/epub/#sec-zip-container-mime)
 
 ## See also
 

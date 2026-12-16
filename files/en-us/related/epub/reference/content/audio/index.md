@@ -10,18 +10,19 @@ EPUB 3 supports audio both as standalone audio clips embedded in [XHTML](/en-US/
 
 ## Supported audio formats
 
-EPUB 3 defines three audio [core media types](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types):
+EPUB 3 defines four audio [core media types](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types):
 
-| Format                                            | Media type               |
-| ------------------------------------------------- | ------------------------ |
-| MP3 audio                                         | `audio/mpeg`             |
-| AAC LC audio in an MP4 container (`.m4a`, `.mp4`) | `audio/mp4`              |
-| Opus audio in an Ogg container (`.opus`, `.ogg`)  | `audio/ogg; codecs=opus` |
+| Format                                            | Media type                                 |
+| ------------------------------------------------- | ------------------------------------------ |
+| MP3 audio                                         | `audio/mpeg`                               |
+| AAC LC audio in an MP4 container (`.m4a`, `.mp4`) | `audio/mp4`, `audio/mp4; codecs=aac`       |
+| Opus audio in an Ogg container (`.opus`, `.ogg`)  | `audio/ogg; codecs=opus` (added in 3.3)    |
+| Opus audio in an MP4 container (`.mp4`, `.m4a`)   | `audio/mp4; codecs=opus` (added in 3.4)    |
 
 MP3 (`audio/mpeg`) and AAC (`audio/mp4`) have the widest support across mobile, desktop, and web reading systems. Non-core audio formats such as FLAC require a child `<source>` fallback to a core audio format (see [HTML intrinsic fallbacks](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types#html_intrinsic_fallbacks_recommended)).
 
 > [!WARNING]
-> Avoid using Opus (`audio/ogg; codecs=opus`) in commercial retail EPUBs unless you know your target reading systems and distributor validators run EPUB 3.3 and EPUBCheck 5 or later. Opus is the only EPUB core media type whose `media-type` string includes a `; codecs=` parameter, and older EPUBCheck releases, distributor ingestion pipelines, and reading systems may reject it or fail to play Ogg Opus audio.
+> Avoid using Opus (`audio/ogg; codecs=opus` or `audio/mp4; codecs=opus`) or the parameterized `audio/mp4; codecs=aac` string (added in EPUB 3.4) in commercial retail EPUBs unless you know your target reading systems and distributor validators run EPUB 3.3/3.4 and EPUBCheck 5 or later. Older EPUBCheck releases, distributor ingestion pipelines, and reading systems may reject `; codecs=` parameters or fail to play Opus audio; prefer `audio/mpeg` or bare `audio/mp4` for maximum compatibility.
 
 ## Embedding audio clips in XHTML
 
@@ -49,6 +50,8 @@ Media Overlays use a profile of SMIL (Synchronized Multimedia Integration Langua
   - : Groups related `<par>` or nested `<seq>` blocks (such as chapters, figures, or footnotes) using `id`, `epub:textref`, and `epub:type` so reading systems know where structural sections start and end.
 - `<par>`
   - : Pairs a `<text src="..." />` fragment in the XHTML document with an `<audio src="..." clipBegin="..." clipEnd="..." />` timestamp range in an audio core media type file.
+
+When using MP3 audio with Media Overlays, encode files with a constant bitrate rather than a variable bitrate. EPUB 3.4 recommends against variable bitrate MP3 files for Media Overlays because timestamp seeking loses accuracy on longer tracks.
 
 ## Examples
 
@@ -125,7 +128,7 @@ Reading systems that do not support Media Overlays ignore the overlay files and 
 
 ## Specifications
 
-- [EPUB 3.3: Core media types — Audio](https://www.w3.org/TR/epub-33/#cmt-grp-audio)
-- [EPUB 3.3: HTML `audio` and `video` fallbacks](https://www.w3.org/TR/epub-33/#sec-fallbacks-audio)
-- [EPUB 3.3: Resource locations](https://www.w3.org/TR/epub-33/#sec-resource-locations)
-- [EPUB 3.3: Media Overlays](https://www.w3.org/TR/epub-33/#sec-media-overlays)
+- [EPUB 3.4: Core media types — Audio](https://www.w3.org/TR/epub/#cmt-grp-audio)
+- [EPUB 3.4: HTML `audio` and `video` fallbacks](https://www.w3.org/TR/epub/#sec-fallbacks-audio)
+- [EPUB 3.4: Resource locations](https://www.w3.org/TR/epub/#sec-resource-locations)
+- [EPUB 3.4: Media Overlays](https://www.w3.org/TR/epub/#sec-media-overlays)

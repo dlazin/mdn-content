@@ -56,9 +56,9 @@ Keep these practical constraints in mind when adding video to an EPUB:
 
 ## Specifications
 
-- [EPUB 3.3: Exempt resources — Video and tracks](https://www.w3.org/TR/epub-33/#exempt-video)
-- [EPUB 3.3: HTML `audio` and `video` fallbacks](https://www.w3.org/TR/epub-33/#sec-fallbacks-audio)
-- [EPUB 3.3: Resource locations](https://www.w3.org/TR/epub-33/#sec-resource-locations)
+- [EPUB 3.4: Exempt resources — Video and tracks](https://www.w3.org/TR/epub/#exempt-video)
+- [EPUB 3.4: HTML `audio` and `video` fallbacks](https://www.w3.org/TR/epub/#sec-fallbacks-audio)
+- [EPUB 3.4: Resource locations](https://www.w3.org/TR/epub/#sec-resource-locations)
 
 ## See also
 

@@ -42,7 +42,7 @@ Web browsers give designers full control over layout. EPUB reading systems pagin
 
 ## Core media types
 
-While web browsers negotiate formats dynamically and update continuously, EPUB guarantees support only for a defined set of [core media types](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types). Newer or specialized formats (such as AVIF images) require an explicit fallback to a core format.
+While web browsers negotiate formats dynamically and update continuously, EPUB guarantees support only for a defined set of [core media types](/en-US/docs/Related/EPUB/Reference/Content/Core_media_types). Newer or specialized formats (such as TIFF images or FLAC audio) require an explicit fallback to a core format.
 
 ## Limited JavaScript
 

@@ -52,4 +52,4 @@ Afterwards, validate the archive with [EPUBCheck](https://www.w3.org/publishing/
 
 ## Specifications
 
-- [EPUB 3.3: Open Container Format (OCF)](https://www.w3.org/TR/epub-33/#sec-ocf)
+- [EPUB 3.4: Open Container Format (OCF)](https://www.w3.org/TR/epub/#sec-ocf)

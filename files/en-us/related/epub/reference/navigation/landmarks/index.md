@@ -53,9 +53,9 @@ The following `epub:type` values are most widely recognized on landmark links:
 
 ## Specifications
 
-- [EPUB 3.3: The `landmarks nav` element](https://www.w3.org/TR/epub-33/#sec-nav-landmarks)
-- [EPUB 3.3: The `nav` element: restrictions](https://www.w3.org/TR/epub-33/#sec-nav-def-model)
-- [EPUB 3 Structural Semantics Vocabulary 1.1](https://www.w3.org/TR/epub-ssv-11/)
+- [EPUB 3.4: The `landmarks nav` element](https://www.w3.org/TR/epub/#sec-nav-landmarks)
+- [EPUB 3.4: The `nav` element: restrictions](https://www.w3.org/TR/epub/#sec-nav-def-model)
+- [EPUB 3 Structural Semantics Vocabulary 1.1](https://www.w3.org/TR/epub-ssv/)
 
 ## See also
 

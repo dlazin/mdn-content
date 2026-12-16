@@ -27,7 +27,7 @@ Links in the TOC should follow the same order as the documents in the [spine](/e
 The table of contents follows the [EPUB `<nav>` content rules](/en-US/docs/Related/EPUB/Reference/Navigation#content_rules_for_nav_elements) and builds a single-level or nested outline from these elements:
 
 - `<nav epub:type="toc">`
-  - : Container for the table of contents. When the navigation document is rendered visibly in the spine (without `hidden=""`), include [`role="doc-toc"`](https://www.w3.org/TR/dpub-aria-1.1/#doc-toc) and label the region with `aria-labelledby` (pointing to the heading's `id`) or `aria-label` for screen readers.
+  - : Container for the table of contents. When the navigation document is rendered visibly in the spine (without `hidden=""`), include [`role="doc-toc"`](https://www.w3.org/TR/dpub-aria/#doc-toc) and label the region with `aria-labelledby` (pointing to the heading's `id`) or `aria-label` for screen readers.
 - [`<h1>`–`<h6>`](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements)
   - : Optional heading for the TOC (such as `<h1 id="toc-heading">Contents</h1>`).
 - [`<ol>`](/en-US/docs/Web/HTML/Reference/Elements/ol)
@@ -80,9 +80,9 @@ This example uses `<span>` for an unlinked part heading, nested `<ol>` lists for
 
 ## Specifications
 
-- [EPUB 3.3: The `toc nav` element](https://www.w3.org/TR/epub-33/#sec-nav-toc)
-- [EPUB 3.3: The `nav` element: restrictions](https://www.w3.org/TR/epub-33/#sec-nav-def-model)
-- [EPUB 3.3: Using in the spine](https://www.w3.org/TR/epub-33/#sec-nav-doc-use-spine)
+- [EPUB 3.4: The `toc nav` element](https://www.w3.org/TR/epub/#sec-nav-toc)
+- [EPUB 3.4: The `nav` element: restrictions](https://www.w3.org/TR/epub/#sec-nav-def-model)
+- [EPUB 3.4: Using in the spine](https://www.w3.org/TR/epub/#sec-nav-doc-use-spine)
 
 ## See also
 

@@ -91,7 +91,7 @@ See [Container URLs](/en-US/docs/Related/EPUB/Reference/Structure/OCF#container_
 
 ## Specifications
 
-- [EPUB 3.3: File and directory structure](https://www.w3.org/TR/epub-33/#sec-container-file-and-dir-structure)
-- [EPUB 3.3: File paths and file names](https://www.w3.org/TR/epub-33/#sec-container-filenames)
-- [EPUB 3.3: URLs in the OCF abstract container](https://www.w3.org/TR/epub-33/#sec-container-iri)
-- [EPUB 3.3: Parsing URLs in the package document](https://www.w3.org/TR/epub-33/#sec-parse-package-urls)
+- [EPUB 3.4: File and directory structure](https://www.w3.org/TR/epub/#sec-container-file-and-dir-structure)
+- [EPUB 3.4: File paths and file names](https://www.w3.org/TR/epub/#sec-container-filenames)
+- [EPUB 3.4: URLs in the OCF abstract container](https://www.w3.org/TR/epub/#sec-container-iri)
+- [EPUB 3.4: Parsing URLs in the package document](https://www.w3.org/TR/epub/#sec-parse-package-urls)
